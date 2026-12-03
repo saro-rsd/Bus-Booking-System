@@ -422,7 +422,131 @@
             </div>
           </div>
 
-          
+          <!-- ==================== 4. BOOKINGS VIEW ==================== -->
+          <div id="bookings-view" class="page-section d-none">
+            <div class="dash-card">
+              <div class="table-top">
+                <h2 class="card-heading m-0">Passenger Bookings</h2>
+                <div class="table-tools">
+                  <div class="search-box">
+                    <i data-lucide="search" class="tool-icon"></i>
+                    <input type="text" placeholder="Booking ID or passenger..." />
+                  </div>
+                  <select class="form-select form-select-sm w-auto">
+                    <option value="all">All Status</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="pending">Pending</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Booking ID</th>
+                      <th>Customer</th>
+                      <th>Route & Date</th>
+                      <th>Passengers (Seat #)</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>#BK-2401</td>
+                      <td>S. Dissanayake</td>
+                      <td>Colombo → Panadura (Dec 15)</td>
+                      <td>Sarosha (Seat 4, 5)</td>
+                      <td><span class="badge-status status-active">Confirmed</span></td>
+                      <td>
+                        <button type="button" class="btn-cancel-sm">Cancel Booking</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>#BK-2402</td>
+                      <td>R. Perera</td>
+                      <td>Colombo → Kandy (Dec 15)</td>
+                      <td>Ruwan P. (Seat 12)</td>
+                      <td><span class="badge-status status-upcoming">Pending</span></td>
+                      <td>
+                        <button type="button" class="btn-cancel-sm">Cancel Booking</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>#BK-2403</td>
+                      <td>M. Fernando</td>
+                      <td>Colombo → Galle (Dec 16)</td>
+                      <td>Malini F. (Seat 8)</td>
+                      <td><span class="badge-status status-maintenance">Cancelled</span></td>
+                      <td><span class="cell-sub">—</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== 5. DRIVERS VIEW ==================== -->
+          <div id="drivers-view" class="page-section d-none">
+            <div class="dash-card">
+              <div class="table-top">
+                <h2 class="card-heading m-0">Drivers Directory</h2>
+                <div class="table-tools">
+                  <div class="search-box">
+                    <i data-lucide="search" class="tool-icon"></i>
+                    <input type="text" placeholder="Name, license or phone..." />
+                  </div>
+                  <button type="button" class="btn-add-sm">
+                    <i data-lucide="plus" class="tool-icon"></i> Add New Driver
+                  </button>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Driver Name</th>
+                      <th>License / Contact</th>
+                      <th>Assigned Bus</th>
+                      <th>Shift Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><div class="cell-main">John D. Silva</div></td>
+                      <td>
+                        <div class="cell-main">SL-2103A</div>
+                        <div class="cell-sub">+94 77 123 4567</div>
+                      </td>
+                      <td>NC-1234 (Panadura - Colombo)</td>
+                      <td><span class="badge-status status-active">On Shift</span></td>
+                      <td>
+                        <button class="tbl-btn"><i data-lucide="pencil" class="tool-icon"></i></button>
+                        <button class="tbl-btn"><i data-lucide="trash-2" class="tool-icon"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><div class="cell-main">Anya Perera</div></td>
+                      <td>
+                        <div class="cell-main">SL-9876B</div>
+                        <div class="cell-sub">+94 71 987 6543</div>
+                      </td>
+                      <td>Not Assigned</td>
+                      <td><span class="badge-status status-upcoming">Off Duty</span></td>
+                      <td>
+                        <button class="tbl-btn"><i data-lucide="pencil" class="tool-icon"></i></button>
+                        <button class="tbl-btn"><i data-lucide="trash-2" class="tool-icon"></i></button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+         
         </div>
       </section>
     </main>
