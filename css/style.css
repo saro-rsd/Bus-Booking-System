@@ -318,7 +318,7 @@ body {
   align-items: center;
   gap: 0.4rem;
   background-color: #14b87f;
-  color: #042f2e;
+  color: #ffffff;
   border: none;
   border-radius: 8px;
   padding: 0.45rem 0.85rem;
@@ -329,7 +329,7 @@ body {
 
 .btn-add-sm:hover {
   background-color: #03fba4;
-  color: #000000;
+  color: #fffafa;
 }
 
 .btn-cancel-sm {
@@ -421,6 +421,10 @@ body {
   width: 16px;
   height: 16px;
   color: #374151;
+}
+
+.confirm-tool-icon{
+  color: white;
 }
 
 #tool-icon{

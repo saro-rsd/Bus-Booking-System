@@ -300,7 +300,7 @@
                                     <input type="text" placeholder="Search bus ID or reg..." />
                                 </div>
                                 <button type="button" class="btn-add-sm">
-                                    <i data-lucide="plus" class="tool-icon"></i> Add New Bus
+                                    <i data-lucide="plus" class="confirm-tool-icon"></i> Add New Bus
                                 </button>
                             </div>
                         </div>
@@ -382,7 +382,7 @@
                                     <input type="text" placeholder="Search route..." />
                                 </div>
                                 <button type="button" class="btn-add-sm">
-                                    <i data-lucide="plus" class="tool-icon"></i> Create Schedule
+                                    <i data-lucide="plus" class="confirm-tool-icon"></i> Create Schedule
                                 </button>
                             </div>
                         </div>
@@ -513,7 +513,7 @@
                                     <input type="text" placeholder="Name, license or phone..." />
                                 </div>
                                 <button type="button" class="btn-add-sm">
-                                    <i data-lucide="plus" class="tool-icon"></i> Add New Driver
+                                    <i data-lucide="plus" class="confirm-tool-icon"></i> Add New Driver
                                 </button>
                             </div>
                         </div>
@@ -599,7 +599,7 @@
                         <div class="table-top">
                             <h2 class="card-heading m-0">Route Performance Report</h2>
                             <button type="button" class="btn-add-sm">
-                                <i data-lucide="download" class="tool-icon"></i> Export CSV
+                                <i data-lucide="download" class="confirm-tool-icon"></i> Export CSV
                             </button>
                         </div>
                         <div class="table-responsive">
@@ -657,30 +657,8 @@
         </section>
     </main>
 
-    <script>
-        lucide.createIcons();
-
-        // Sidebar tab switching
-        const navButtons = document.querySelectorAll("#sidebar-nav button[data-target]");
-        const sections = document.querySelectorAll(".page-section");
-        const pageTitle = document.getElementById("page-name-tag");
-        const breadcrumb = document.getElementById("navigate-page");
-
-        navButtons.forEach((btn) => {
-            btn.addEventListener("click", () => {
-                navButtons.forEach((b) => b.classList.remove("active"));
-                btn.classList.add("active");
-
-                const targetId = btn.getAttribute("data-target");
-                sections.forEach((sec) => {
-                    sec.classList.toggle("d-none", sec.id !== targetId);
-                });
-
-                pageTitle.textContent = btn.getAttribute("data-title");
-                breadcrumb.textContent = btn.getAttribute("data-crumb");
-            });
-        });
-    </script>
+    <script>lucide.createIcons();</script>
+    <script src="js/app.js"> </script>
 </body>
 
 </html>
