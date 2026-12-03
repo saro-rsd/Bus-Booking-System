@@ -1,644 +1,686 @@
 <!doctype html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      crossorigin="anonymous"
-    />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous" />
     <link rel="stylesheet" href="css/style.css" />
     <script src="https://unpkg.com/lucide@latest"></script>
     <title>BUS LINK - Bus Booking System</title>
-  </head>
+</head>
 
-  <body>
+<body>
     <main class="main-content">
-      <!-- Sidebar -->
-      <aside class="sidebar">
-        <div class="brand-wrap">
-          <div class="title-bar">
-            <h1>BUS</h1>
-            <h1 class="title-name">LINK</h1>
-          </div>
-          <hr class="line" />
-        </div>
 
-        <nav class="slide-bar-buttons" id="sidebar-nav">
-          <button type="button" class="btn-text theme-primary active" data-target="dashboard-view" data-title="Dashboard Overview" data-crumb="Dashboard">
-            <i data-lucide="layout-grid" class="nav-icon"></i>
-            <span>Dashboard</span>
-          </button>
-          <button type="button" class="btn-text theme-primary" data-target="fleet-view" data-title="Bus Fleet Management" data-crumb="Bus Fleet">
-            <i data-lucide="bus-front" class="nav-icon"></i>
-            <span>Bus Fleet</span>
-          </button>
-          <button type="button" class="btn-text theme-primary" data-target="schedules-view" data-title="Route Schedules" data-crumb="Route Schedules">
-            <i data-lucide="clipboard-clock" class="nav-icon"></i>
-            <span>Route Schedules</span>
-          </button>
-          <button type="button" class="btn-text theme-primary" data-target="bookings-view" data-title="Bookings Management" data-crumb="Bookings">
-            <i data-lucide="book-check" class="nav-icon"></i>
-            <span>Bookings</span>
-          </button>
-          <button type="button" class="btn-text theme-primary" data-target="drivers-view" data-title="Drivers Management" data-crumb="Drivers">
-            <i data-lucide="users" class="nav-icon"></i>
-            <span>Drivers</span>
-          </button>
-          <button type="button" class="btn-text theme-primary" data-target="reports-view" data-title="Reports & Analytics" data-crumb="Reports">
-            <i data-lucide="square-chart-gantt" class="nav-icon"></i>
-            <span>Reports</span>
-          </button>
-          <button type="button" class="btn-text theme-primary" data-target="settings-view" data-title="System Settings" data-crumb="Settings">
-            <i data-lucide="settings" class="nav-icon"></i>
-            <span>Settings</span>
-          </button>
-        </nav>
-      </aside>
-
-      <!-- Main Section -->
-      <section class="header">
-        <div class="header-content">
-          <div class="navigate">
-            <p class="mb-0">
-              Home > Bus Vendor >
-              <span class="navigate-page fw-semibold" id="navigate-page">Dashboard</span>
-            </p>
-          </div>
-          <div class="header-actions">
-            <button type="button" class="icon-btn" aria-label="Messages">
-              <i data-lucide="message-circle" class="top-icon"></i>
-            </button>
-            <button type="button" class="icon-btn" aria-label="Notifications">
-              <i data-lucide="bell" class="top-icon"></i>
-            </button>
-            <button type="button" class="icon-btn avatar-btn" aria-label="Profile">
-              <i data-lucide="user" class="top-icon"></i>
-            </button>
-          </div>
-        </div>
-
-        <div class="page-name">
-          <h1 class="page-name-tag" id="page-name-tag">Dashboard Overview</h1>
-          <p class="date mb-0">
-            Current date <span id="current-date">Dec 3, 2026</span>
-          </p>
-        </div>
-
-        <div class="content">
-          <!-- ==================== 1. DASHBOARD VIEW ==================== -->
-          <div id="dashboard-view" class="page-section">
-            <div class="row g-3 mb-4">
-              <div class="col-lg-8">
-                <div class="row g-3 mb-3">
-                  <div class="col-sm-6">
-                    <div class="dash-card mini-card" id="stat-card">
-                      <div class="mini-title">
-                        <i data-lucide="bar-chart-2" class="content-icons text-teal"></i>
-                        <span>Quick Stats</span>
-                      </div>
-                      <span class="quick-stats-count" id="quick-stats-count">269</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-6">
-                    <div class="dash-card mini-card" id="action-card">
-                      <div class="mini-title">
-                        <i data-lucide="activity" class="content-icons text-orange"></i>
-                        <span>Actions</span>
-                      </div>
-                      <span class="action-count" id="action-count">1,245 Bookings</span>
-                    </div>
-                  </div>
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand-wrap">
+                <div class="title-bar">
+                    <h1>BUS</h1>
+                    <h1 class="title-name">LINK</h1>
                 </div>
-
-                <div class="dash-card overview-card" id="overview-card">
-                  <div class="overview-left">
-                    <h2 class="card-heading">Total Bookings Overview</h2>
-                    <svg class="trend-svg" viewBox="0 0 220 60" fill="none">
-                      <path
-                        d="M5 45 C 35 45, 45 22, 72 30 C 95 38, 105 14, 130 20 C 152 25, 165 40, 185 25 C 198 15, 208 18, 215 12"
-                        stroke="#14b87f"
-                        stroke-width="3"
-                        stroke-linecap="round"
-                      />
-                      <circle cx="88" cy="30" r="4" fill="#fff" stroke="#fb3c3c" stroke-width="2.5" />
-                      <circle cx="146" cy="22" r="4" fill="#fff" stroke="#fb3c3c" stroke-width="2.5" />
-                    </svg>
-                  </div>
-
-                  <div class="overview-mid">
-                    <div class="big-count" id="total-bookings-num">1,245</div>
-                    <div class="muted-sub">Bookings</div>
-                  </div>
-
-                  <div class="overview-right">
-                    <span class="stat-pill" id="sub-bookings-pill">1,405 Bookings</span>
-                    <div class="growth-text">▲ +57%</div>
-                    <div class="muted-sub">23% Change</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-lg-4">
-                <div class="dash-card quick-actions" id="quick-action-card">
-                  <h2 class="card-heading mb-3">Quick Actions</h2>
-                  <div class="action-buttons">
-                    <button type="button" class="btn-add" id="btn-add-schedule">
-                      <i data-lucide="plus-circle" class="action-btn"></i>
-                      <span>Add New Schedule</span>
-                    </button>
-                    <button type="button" class="btn-cancel" id="btn-cancel-booking">
-                      <i data-lucide="x-circle" class="action-btn"></i>
-                      <span>Cancel Booking</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
+                <hr class="line" />
             </div>
 
-            <!-- Summary Tables on Dashboard -->
-            <div class="dash-card mb-4">
-              <div class="table-top">
-                <h2 class="card-heading m-0">Bus Fleet & Vehicle Registration</h2>
-                <div class="table-tools">
-                  <div class="search-box">
-                    <i data-lucide="search" class="tool-icon"></i>
-                    <input type="text" id="fleet-search" placeholder="Search" />
-                  </div>
-                  <button type="button" class="filter-btn" aria-label="Filter Fleet">
-                    <i data-lucide="list-filter" class="tool-icon"></i>
-                  </button>
-                </div>
-              </div>
-              <div class="table-responsive">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th><input type="checkbox" disabled /> Bus ID</th>
-                      <th>Bus Name/Type</th>
-                      <th>Registration No.</th>
-                      <th>Status</th>
-                      <th>Capacity</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><input type="checkbox" class="row-check" /> Bus 3001</td>
-                      <td>
-                        <div class="cell-main">Double Decker</div>
-                        <div class="cell-sub">Double Decker</div>
-                      </td>
-                      <td>XX-1234-AB</td>
-                      <td><span class="badge-status status-active">Active</span></td>
-                      <td>30</td>
-                    </tr>
-                    <tr>
-                      <td><input type="checkbox" class="row-check" /> Bus 3102</td>
-                      <td>
-                        <div class="cell-main">Scania Coach</div>
-                        <div class="cell-sub">Scania Coach</div>
-                      </td>
-                      <td>YY-3678-CD</td>
-                      <td><span class="badge-status status-maintenance">In Maintenance</span></td>
-                      <td>30</td>
-                    </tr>
-                    <tr>
-                      <td><input type="checkbox" class="row-check" /> Bus 3203</td>
-                      <td>
-                        <div class="cell-main">Scania Coach</div>
-                        <div class="cell-sub">Scania Coach</div>
-                      </td>
-                      <td>YY-5678-CD</td>
-                      <td><span class="badge-status status-route">On Route</span></td>
-                      <td>30</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="dash-card">
-              <div class="table-top">
-                <h2 class="card-heading m-0">Route Schedules</h2>
-                <div class="table-tools">
-                  <div class="search-box">
-                    <i data-lucide="search" class="tool-icon"></i>
-                    <input type="text" id="schedule-search" placeholder="Search" />
-                  </div>
-                  <button type="button" class="filter-btn" aria-label="Filter Schedules">
-                    <i data-lucide="list-filter" class="tool-icon"></i>
-                  </button>
-                </div>
-              </div>
-              <div class="table-responsive">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Route</th>
-                      <th>Schedule Time</th>
-                      <th>Assigned Bus</th>
-                      <th>Driver Name</th>
-                      <th>Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Colombo to Panadura</td>
-                      <td>08:30 AM - Daily</td>
-                      <td>XX-1234-AB</td>
-                      <td>John Silva</td>
-                      <td><span class="badge-status status-active">Active</span></td>
-                    </tr>
-                    <tr>
-                      <td>Colombo to Kandy</td>
-                      <td>10:00 AM - Daily</td>
-                      <td>YY-5678-CD</td>
-                      <td>Kumar Ratnayake</td>
-                      <td><span class="badge-status status-upcoming">Upcoming</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <!-- ==================== 2. BUS FLEET VIEW ==================== -->
-          <div id="fleet-view" class="page-section d-none">
-            <div class="row g-3 mb-4">
-              <div class="col-sm-4">
-                <div class="dash-card mini-card">
-                  <span class="fw-semibold">Total Buses</span>
-                  <span class="quick-stats-count">24</span>
-                </div>
-              </div>
-              <div class="col-sm-4">
-                <div class="dash-card mini-card">
-                  <span class="fw-semibold">Active / On Route</span>
-                  <span class="stat-pill m-0">21</span>
-                </div>
-              </div>
-              <div class="col-sm-4">
-                <div class="dash-card mini-card">
-                  <span class="fw-semibold">In Maintenance</span>
-                  <span class="action-count">3</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="dash-card">
-              <div class="table-top">
-                <h2 class="card-heading m-0">All Registered Buses</h2>
-                <div class="table-tools">
-                  <div class="search-box">
-                    <i data-lucide="search" class="tool-icon"></i>
-                    <input type="text" placeholder="Search bus ID or reg..." />
-                  </div>
-                  <button type="button" class="btn-add-sm">
-                    <i data-lucide="plus" class="tool-icon"></i> Add New Bus
-                  </button>
-                </div>
-              </div>
-              <div class="table-responsive">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Bus ID</th>
-                      <th>Bus Name & Type</th>
-                      <th>Vehicle Reg. No</th>
-                      <th>Seat Capacity</th>
-                      <th>Status</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>B-101</td>
-                      <td>
-                        <div class="cell-main">City Flyer</div>
-                        <div class="cell-sub">Double-Decker</div>
-                      </td>
-                      <td>NC-1234</td>
-                      <td>60</td>
-                      <td><span class="badge-status status-active">Active</span></td>
-                      <td>
-                        <button class="tbl-btn" title="Edit"><i data-lucide="pencil" class="tool-icon"></i></button>
-                        <button class="tbl-btn" title="Delete"><i data-lucide="trash-2" class="tool-icon"></i></button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>B-205</td>
-                      <td>
-                        <div class="cell-main">Coastline Express</div>
-                        <div class="cell-sub">AC Luxury Coach</div>
-                      </td>
-                      <td>ND-7890</td>
-                      <td>45</td>
-                      <td><span class="badge-status status-route">On Route</span></td>
-                      <td>
-                        <button class="tbl-btn" title="Edit"><i data-lucide="pencil" class="tool-icon"></i></button>
-                        <button class="tbl-btn" title="Delete"><i data-lucide="trash-2" class="tool-icon"></i></button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>B-310</td>
-                      <td>
-                        <div class="cell-main">Suburban Shuttle</div>
-                        <div class="cell-sub">Semi-Luxury</div>
-                      </td>
-                      <td>NB-3456</td>
-                      <td>32</td>
-                      <td><span class="badge-status status-maintenance">In Maintenance</span></td>
-                      <td>
-                        <button class="tbl-btn" title="Edit"><i data-lucide="pencil" class="tool-icon"></i></button>
-                        <button class="tbl-btn" title="Delete"><i data-lucide="trash-2" class="tool-icon"></i></button>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <!-- ==================== 3. ROUTE SCHEDULES VIEW ==================== -->
-          <div id="schedules-view" class="page-section d-none">
-            <div class="dash-card">
-              <div class="table-top">
-                <h2 class="card-heading m-0">All Route Schedules</h2>
-                <div class="table-tools">
-                  <div class="search-box">
-                    <i data-lucide="search" class="tool-icon"></i>
-                    <input type="text" placeholder="Search route..." />
-                  </div>
-                  <button type="button" class="btn-add-sm">
-                    <i data-lucide="plus" class="tool-icon"></i> Create Schedule
-                  </button>
-                </div>
-              </div>
-              <div class="table-responsive">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Schedule ID</th>
-                      <th>Origin → Destination</th>
-                      <th>Departure</th>
-                      <th>Arrival</th>
-                      <th>Travel Date</th>
-                      <th>Ticket Price</th>
-                      <th>Assigned Bus</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>SCH-01</td>
-                      <td><span class="cell-main">Colombo → Panadura</span></td>
-                      <td>08:00 AM</td>
-                      <td>09:15 AM</td>
-                      <td>Dec 15, 2026</td>
-                      <td>Rs. 350</td>
-                      <td>NC-1234</td>
-                      <td>
-                        <button class="tbl-btn"><i data-lucide="pencil" class="tool-icon"></i></button>
-                        <button class="tbl-btn"><i data-lucide="trash-2" class="tool-icon"></i></button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>SCH-02</td>
-                      <td><span class="cell-main">Colombo → Kandy</span></td>
-                      <td>09:30 AM</td>
-                      <td>01:00 PM</td>
-                      <td>Dec 15, 2026</td>
-                      <td>Rs. 1,200</td>
-                      <td>ND-7890</td>
-                      <td>
-                        <button class="tbl-btn"><i data-lucide="pencil" class="tool-icon"></i></button>
-                        <button class="tbl-btn"><i data-lucide="trash-2" class="tool-icon"></i></button>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <!-- ==================== 4. BOOKINGS VIEW ==================== -->
-          <div id="bookings-view" class="page-section d-none">
-            <div class="dash-card">
-              <div class="table-top">
-                <h2 class="card-heading m-0">Passenger Bookings</h2>
-                <div class="table-tools">
-                  <div class="search-box">
-                    <i data-lucide="search" class="tool-icon"></i>
-                    <input type="text" placeholder="Booking ID or passenger..." />
-                  </div>
-                  <select class="form-select form-select-sm w-auto">
-                    <option value="all">All Status</option>
-                    <option value="confirmed">Confirmed</option>
-                    <option value="pending">Pending</option>
-                    <option value="cancelled">Cancelled</option>
-                  </select>
-                </div>
-              </div>
-              <div class="table-responsive">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Booking ID</th>
-                      <th>Customer</th>
-                      <th>Route & Date</th>
-                      <th>Passengers (Seat #)</th>
-                      <th>Status</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>#BK-2401</td>
-                      <td>S. Dissanayake</td>
-                      <td>Colombo → Panadura (Dec 15)</td>
-                      <td>Sarosha (Seat 4, 5)</td>
-                      <td><span class="badge-status status-active">Confirmed</span></td>
-                      <td>
-                        <button type="button" class="btn-cancel-sm">Cancel Booking</button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>#BK-2402</td>
-                      <td>R. Perera</td>
-                      <td>Colombo → Kandy (Dec 15)</td>
-                      <td>Ruwan P. (Seat 12)</td>
-                      <td><span class="badge-status status-upcoming">Pending</span></td>
-                      <td>
-                        <button type="button" class="btn-cancel-sm">Cancel Booking</button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>#BK-2403</td>
-                      <td>M. Fernando</td>
-                      <td>Colombo → Galle (Dec 16)</td>
-                      <td>Malini F. (Seat 8)</td>
-                      <td><span class="badge-status status-maintenance">Cancelled</span></td>
-                      <td><span class="cell-sub">—</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <!-- ==================== 5. DRIVERS VIEW ==================== -->
-          <div id="drivers-view" class="page-section d-none">
-            <div class="dash-card">
-              <div class="table-top">
-                <h2 class="card-heading m-0">Drivers Directory</h2>
-                <div class="table-tools">
-                  <div class="search-box">
-                    <i data-lucide="search" class="tool-icon"></i>
-                    <input type="text" placeholder="Name, license or phone..." />
-                  </div>
-                  <button type="button" class="btn-add-sm">
-                    <i data-lucide="plus" class="tool-icon"></i> Add New Driver
-                  </button>
-                </div>
-              </div>
-              <div class="table-responsive">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Driver Name</th>
-                      <th>License / Contact</th>
-                      <th>Assigned Bus</th>
-                      <th>Shift Status</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><div class="cell-main">John D. Silva</div></td>
-                      <td>
-                        <div class="cell-main">SL-2103A</div>
-                        <div class="cell-sub">+94 77 123 4567</div>
-                      </td>
-                      <td>NC-1234 (Panadura - Colombo)</td>
-                      <td><span class="badge-status status-active">On Shift</span></td>
-                      <td>
-                        <button class="tbl-btn"><i data-lucide="pencil" class="tool-icon"></i></button>
-                        <button class="tbl-btn"><i data-lucide="trash-2" class="tool-icon"></i></button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td><div class="cell-main">Anya Perera</div></td>
-                      <td>
-                        <div class="cell-main">SL-9876B</div>
-                        <div class="cell-sub">+94 71 987 6543</div>
-                      </td>
-                      <td>Not Assigned</td>
-                      <td><span class="badge-status status-upcoming">Off Duty</span></td>
-                      <td>
-                        <button class="tbl-btn"><i data-lucide="pencil" class="tool-icon"></i></button>
-                        <button class="tbl-btn"><i data-lucide="trash-2" class="tool-icon"></i></button>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <!-- ==================== 6. REPORTS VIEW ==================== -->
-          <div id="reports-view" class="page-section d-none">
-            <div class="row g-3 mb-4">
-              <div class="col-md-4">
-                <div class="dash-card">
-                  <div class="cell-sub mb-1">Monthly Ticket Revenue</div>
-                  <div class="big-count fs-3">Rs. 485,200</div>
-                  <div class="growth-text mt-1">▲ +18.4% this month</div>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="dash-card">
-                  <div class="cell-sub mb-1">Average Seat Occupancy</div>
-                  <div class="big-count fs-3">78%</div>
-                  <div class="cell-sub mt-1">Across 42 scheduled trips</div>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="dash-card">
-                  <div class="cell-sub mb-1">Cancellation Rate</div>
-                  <div class="big-count fs-3">4.2%</div>
-                  <div class="cell-sub mt-1">12 cancelled bookings</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="dash-card">
-              <div class="table-top">
-                <h2 class="card-heading m-0">Route Performance Report</h2>
-                <button type="button" class="btn-add-sm">
-                  <i data-lucide="download" class="tool-icon"></i> Export CSV
+            <nav class="slide-bar-buttons" id="sidebar-nav">
+                <button type="button" class="btn-text theme-primary active" data-target="dashboard-view"
+                    data-title="Dashboard Overview" data-crumb="Dashboard">
+                    <i data-lucide="layout-grid" class="nav-icon"></i>
+                    <span>Dashboard</span>
                 </button>
-              </div>
-              <div class="table-responsive">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Route</th>
-                      <th>Total Trips</th>
-                      <th>Tickets Sold</th>
-                      <th>Revenue</th>
-                      <th>Occupancy</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><span class="cell-main">Colombo → Panadura</span></td>
-                      <td>18</td>
-                      <td>490</td>
-                      <td>Rs. 171,500</td>
-                      <td><span class="badge-status status-active">85%</span></td>
-                    </tr>
-                    <tr>
-                      <td><span class="cell-main">Colombo → Kandy</span></td>
-                      <td>14</td>
-                      <td>260</td>
-                      <td>Rs. 313,700</td>
-                      <td><span class="badge-status status-route">74%</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+                <button type="button" class="btn-text theme-primary" data-target="fleet-view"
+                    data-title="Bus Fleet Management" data-crumb="Bus Fleet">
+                    <i data-lucide="bus-front" class="nav-icon"></i>
+                    <span>Bus Fleet</span>
+                </button>
+                <button type="button" class="btn-text theme-primary" data-target="schedules-view"
+                    data-title="Route Schedules" data-crumb="Route Schedules">
+                    <i data-lucide="clipboard-clock" class="nav-icon"></i>
+                    <span>Route Schedules</span>
+                </button>
+                <button type="button" class="btn-text theme-primary" data-target="bookings-view"
+                    data-title="Bookings Management" data-crumb="Bookings">
+                    <i data-lucide="book-check" class="nav-icon"></i>
+                    <span>Bookings</span>
+                </button>
+                <button type="button" class="btn-text theme-primary" data-target="drivers-view"
+                    data-title="Drivers Management" data-crumb="Drivers">
+                    <i data-lucide="users" class="nav-icon"></i>
+                    <span>Drivers</span>
+                </button>
+                <button type="button" class="btn-text theme-primary" data-target="reports-view"
+                    data-title="Reports & Analytics" data-crumb="Reports">
+                    <i data-lucide="square-chart-gantt" class="nav-icon"></i>
+                    <span>Reports</span>
+                </button>
+                <button type="button" class="btn-text theme-primary" data-target="settings-view"
+                    data-title="System Settings" data-crumb="Settings">
+                    <i data-lucide="settings" class="nav-icon"></i>
+                    <span>Settings</span>
+                </button>
+            </nav>
+        </aside>
 
-         
-        </div>
-      </section>
+        <!--Main Section-->
+        <section class="header">
+            <div class="header-content">
+                <div class="navigate">
+                    <p class="mb-0">
+                        Home > Bus Vendor >
+                        <span class="navigate-page fw-semibold" id="navigate-page">Dashboard</span>
+                    </p>
+                </div>
+                <div class="header-actions">
+                    <button type="button" class="icon-btn" aria-label="Messages">
+                        <i data-lucide="message-circle" class="top-icon"></i>
+                    </button>
+                    <button type="button" class="icon-btn" aria-label="Notifications">
+                        <i data-lucide="bell" class="top-icon"></i>
+                    </button>
+                    <button type="button" class="icon-btn avatar-btn" aria-label="Profile">
+                        <i data-lucide="user" class="top-icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="page-name">
+                <h1 class="page-name-tag" id="page-name-tag">Dashboard Overview</h1>
+                <p class="date mb-0">
+                    Current date <span id="current-date">Dec 3, 2026</span>
+                </p>
+            </div>
+
+            <div class="content">
+
+                <!--Dashboard View-->
+                <div id="dashboard-view" class="page-section">
+                    <div class="row g-3 mb-4">
+                        <div class="col-lg-8">
+                            <div class="row g-3 mb-3">
+                                <div class="col-sm-6">
+                                    <div class="dash-card mini-card" id="stat-card">
+                                        <div class="mini-title">
+                                            <i data-lucide="bar-chart-2" class="content-icons text-teal"></i>
+                                            <span>Quick Stats</span>
+                                        </div>
+                                        <span class="quick-stats-count" id="quick-stats-count">269</span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="dash-card mini-card" id="action-card">
+                                        <div class="mini-title">
+                                            <i data-lucide="activity" class="content-icons text-orange"></i>
+                                            <span>Actions</span>
+                                        </div>
+                                        <span class="action-count" id="action-count">1,245 Bookings</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dash-card overview-card" id="overview-card">
+                                <div class="overview-left">
+                                    <h2 class="card-heading">Total Bookings Overview</h2>
+                                    <svg class="trend-svg" viewBox="0 0 220 60" fill="none">
+                                        <path
+                                            d="M5 45 C 35 45, 45 22, 72 30 C 95 38, 105 14, 130 20 C 152 25, 165 40, 185 25 C 198 15, 208 18, 215 12"
+                                            stroke="#14b87f" stroke-width="3" stroke-linecap="round" />
+                                        <circle cx="88" cy="30" r="4" fill="#fff" stroke="#fb3c3c" stroke-width="2.5" />
+                                        <circle cx="146" cy="22" r="4" fill="#fff" stroke="#fb3c3c"
+                                            stroke-width="2.5" />
+                                    </svg>
+                                </div>
+
+                                <div class="overview-mid">
+                                    <div class="big-count" id="total-bookings-num">1,245</div>
+                                    <div class="muted-sub">Bookings</div>
+                                </div>
+
+                                <div class="overview-right">
+                                    <span class="stat-pill" id="sub-bookings-pill">1,405 Bookings</span>
+                                    <div class="growth-text">▲ +57%</div>
+                                    <div class="muted-sub">23% Change</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="dash-card quick-actions" id="quick-action-card">
+                                <h2 class="card-heading mb-3">Quick Actions</h2>
+                                <div class="action-buttons">
+                                    <button type="button" class="btn-add" id="btn-add-schedule">
+                                        <i data-lucide="plus-circle" class="action-btn"></i>
+                                        <span>Add New Schedule</span>
+                                    </button>
+                                    <button type="button" class="btn-cancel" id="btn-cancel-booking">
+                                        <i data-lucide="x-circle" class="action-btn"></i>
+                                        <span>Cancel Booking</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Summary Tables on Dashboard-->
+                    <div class="dash-card mb-4">
+                        <div class="table-top">
+                            <h2 class="card-heading m-0">Bus Fleet & Vehicle Registration</h2>
+                            <div class="table-tools">
+                                <div class="search-box">
+                                    <i data-lucide="search" class="tool-icon"></i>
+                                    <input type="text" id="fleet-search" placeholder="Search" />
+                                </div>
+                                <button type="button" class="filter-btn" aria-label="Filter Fleet">
+                                    <i data-lucide="list-filter" class="tool-icon"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" disabled /> Bus ID</th>
+                                        <th>Bus Name/Type</th>
+                                        <th>Registration No.</th>
+                                        <th>Status</th>
+                                        <th>Capacity</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><input type="checkbox" class="row-check" /> Bus 3001</td>
+                                        <td>
+                                            <div class="cell-main">Double Decker</div>
+                                            <div class="cell-sub">Double Decker</div>
+                                        </td>
+                                        <td>XX-1234-AB</td>
+                                        <td><span class="badge-status status-active">Active</span></td>
+                                        <td>30</td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="row-check" /> Bus 3102</td>
+                                        <td>
+                                            <div class="cell-main">Scania Coach</div>
+                                            <div class="cell-sub">Scania Coach</div>
+                                        </td>
+                                        <td>YY-3678-CD</td>
+                                        <td><span class="badge-status status-maintenance">In Maintenance</span></td>
+                                        <td>30</td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="row-check" /> Bus 3203</td>
+                                        <td>
+                                            <div class="cell-main">Scania Coach</div>
+                                            <div class="cell-sub">Scania Coach</div>
+                                        </td>
+                                        <td>YY-5678-CD</td>
+                                        <td><span class="badge-status status-route">On Route</span></td>
+                                        <td>30</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="dash-card">
+                        <div class="table-top">
+                            <h2 class="card-heading m-0">Route Schedules</h2>
+                            <div class="table-tools">
+                                <div class="search-box">
+                                    <i data-lucide="search" class="tool-icon"></i>
+                                    <input type="text" id="schedule-search" placeholder="Search" />
+                                </div>
+                                <button type="button" class="filter-btn" aria-label="Filter Schedules">
+                                    <i data-lucide="list-filter" class="tool-icon"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Route</th>
+                                        <th>Schedule Time</th>
+                                        <th>Assigned Bus</th>
+                                        <th>Driver Name</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Colombo to Panadura</td>
+                                        <td>08:30 AM - Daily</td>
+                                        <td>XX-1234-AB</td>
+                                        <td>John Silva</td>
+                                        <td><span class="badge-status status-active">Active</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Colombo to Kandy</td>
+                                        <td>10:00 AM - Daily</td>
+                                        <td>YY-5678-CD</td>
+                                        <td>Kumar Ratnayake</td>
+                                        <td><span class="badge-status status-upcoming">Upcoming</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Bus Fleet View-->
+                <div id="fleet-view" class="page-section d-none">
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-4">
+                            <div class="dash-card mini-card">
+                                <span class="fw-semibold">Total Buses</span>
+                                <span class="quick-stats-count">24</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="dash-card mini-card">
+                                <span class="fw-semibold">Active / On Route</span>
+                                <span class="stat-pill m-0">21</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="dash-card mini-card">
+                                <span class="fw-semibold">In Maintenance</span>
+                                <span class="action-count">3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash-card">
+                        <div class="table-top">
+                            <h2 class="card-heading m-0">All Registered Buses</h2>
+                            <div class="table-tools">
+                                <div class="search-box">
+                                    <i data-lucide="search" class="tool-icon"></i>
+                                    <input type="text" placeholder="Search bus ID or reg..." />
+                                </div>
+                                <button type="button" class="btn-add-sm">
+                                    <i data-lucide="plus" class="tool-icon"></i> Add New Bus
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Bus ID</th>
+                                        <th>Bus Name & Type</th>
+                                        <th>Vehicle Reg. No</th>
+                                        <th>Seat Capacity</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>B-101</td>
+                                        <td>
+                                            <div class="cell-main">City Flyer</div>
+                                            <div class="cell-sub">Double-Decker</div>
+                                        </td>
+                                        <td>NC-1234</td>
+                                        <td>60</td>
+                                        <td><span class="badge-status status-active">Active</span></td>
+                                        <td>
+                                            <button class="tbl-btn" title="Edit"><i data-lucide="pencil"
+                                                    class="tool-icon"></i></button>
+                                            <button class="tbl-btn" title="Delete"><i data-lucide="trash-2"
+                                                    class="tool-icon"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>B-205</td>
+                                        <td>
+                                            <div class="cell-main">Coastline Express</div>
+                                            <div class="cell-sub">AC Luxury Coach</div>
+                                        </td>
+                                        <td>ND-7890</td>
+                                        <td>45</td>
+                                        <td><span class="badge-status status-route">On Route</span></td>
+                                        <td>
+                                            <button class="tbl-btn" title="Edit"><i data-lucide="pencil"
+                                                    class="tool-icon"></i></button>
+                                            <button class="tbl-btn" title="Delete"><i data-lucide="trash-2"
+                                                    class="tool-icon"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>B-310</td>
+                                        <td>
+                                            <div class="cell-main">Suburban Shuttle</div>
+                                            <div class="cell-sub">Semi-Luxury</div>
+                                        </td>
+                                        <td>NB-3456</td>
+                                        <td>32</td>
+                                        <td><span class="badge-status status-maintenance">In Maintenance</span></td>
+                                        <td>
+                                            <button class="tbl-btn" title="Edit"><i data-lucide="pencil"
+                                                    class="tool-icon"></i></button>
+                                            <button class="tbl-btn" title="Delete"><i data-lucide="trash-2"
+                                                    class="tool-icon"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Route Schedule View-->
+                <div id="schedules-view" class="page-section d-none">
+                    <div class="dash-card">
+                        <div class="table-top">
+                            <h2 class="card-heading m-0">All Route Schedules</h2>
+                            <div class="table-tools">
+                                <div class="search-box">
+                                    <i data-lucide="search" class="tool-icon"></i>
+                                    <input type="text" placeholder="Search route..." />
+                                </div>
+                                <button type="button" class="btn-add-sm">
+                                    <i data-lucide="plus" class="tool-icon"></i> Create Schedule
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Schedule ID</th>
+                                        <th>Origin → Destination</th>
+                                        <th>Departure</th>
+                                        <th>Arrival</th>
+                                        <th>Travel Date</th>
+                                        <th>Ticket Price</th>
+                                        <th>Assigned Bus</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>SCH-01</td>
+                                        <td><span class="cell-main">Colombo → Panadura</span></td>
+                                        <td>08:00 AM</td>
+                                        <td>09:15 AM</td>
+                                        <td>Dec 15, 2026</td>
+                                        <td>Rs. 350</td>
+                                        <td>NC-1234</td>
+                                        <td>
+                                            <button class="tbl-btn"><i data-lucide="pencil"
+                                                    class="tool-icon"></i></button>
+                                            <button class="tbl-btn"><i data-lucide="trash-2"
+                                                    class="tool-icon"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>SCH-02</td>
+                                        <td><span class="cell-main">Colombo → Kandy</span></td>
+                                        <td>09:30 AM</td>
+                                        <td>01:00 PM</td>
+                                        <td>Dec 15, 2026</td>
+                                        <td>Rs. 1,200</td>
+                                        <td>ND-7890</td>
+                                        <td>
+                                            <button class="tbl-btn"><i data-lucide="pencil"
+                                                    class="tool-icon"></i></button>
+                                            <button class="tbl-btn"><i data-lucide="trash-2"
+                                                    class="tool-icon"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Bus Booking View-->
+                <div id="bookings-view" class="page-section d-none">
+                    <div class="dash-card">
+                        <div class="table-top">
+                            <h2 class="card-heading m-0">Passenger Bookings</h2>
+                            <div class="table-tools">
+                                <div class="search-box">
+                                    <i data-lucide="search" class="tool-icon"></i>
+                                    <input type="text" placeholder="Booking ID or passenger..." />
+                                </div>
+                                <select class="form-select form-select-sm w-auto">
+                                    <option value="all">All Status</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Booking ID</th>
+                                        <th>Customer</th>
+                                        <th>Route & Date</th>
+                                        <th>Passengers (Seat #)</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#BK-2401</td>
+                                        <td>S. Dissanayake</td>
+                                        <td>Colombo → Panadura (Dec 15)</td>
+                                        <td>Sarosha (Seat 4, 5)</td>
+                                        <td><span class="badge-status status-active">Confirmed</span></td>
+                                        <td>
+                                            <button type="button" class="btn-cancel-sm">Cancel Booking</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#BK-2402</td>
+                                        <td>R. Perera</td>
+                                        <td>Colombo → Kandy (Dec 15)</td>
+                                        <td>Ruwan P. (Seat 12)</td>
+                                        <td><span class="badge-status status-upcoming">Pending</span></td>
+                                        <td>
+                                            <button type="button" class="btn-cancel-sm">Cancel Booking</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#BK-2403</td>
+                                        <td>M. Fernando</td>
+                                        <td>Colombo → Galle (Dec 16)</td>
+                                        <td>Malini F. (Seat 8)</td>
+                                        <td><span class="badge-status status-maintenance">Cancelled</span></td>
+                                        <td><span class="cell-sub">—</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Drivers and Registratons-->
+                <div id="drivers-view" class="page-section d-none">
+                    <div class="dash-card">
+                        <div class="table-top">
+                            <h2 class="card-heading m-0">Drivers Directory</h2>
+                            <div class="table-tools">
+                                <div class="search-box">
+                                    <i data-lucide="search" class="tool-icon"></i>
+                                    <input type="text" placeholder="Name, license or phone..." />
+                                </div>
+                                <button type="button" class="btn-add-sm">
+                                    <i data-lucide="plus" class="tool-icon"></i> Add New Driver
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Driver Name</th>
+                                        <th>License / Contact</th>
+                                        <th>Assigned Bus</th>
+                                        <th>Shift Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="cell-main">John D. Silva</div>
+                                        </td>
+                                        <td>
+                                            <div class="cell-main">SL-2103A</div>
+                                            <div class="cell-sub">+94 77 123 4567</div>
+                                        </td>
+                                        <td>NC-1234 (Panadura - Colombo)</td>
+                                        <td><span class="badge-status status-active">On Shift</span></td>
+                                        <td>
+                                            <button class="tbl-btn"><i data-lucide="pencil"
+                                                    class="tool-icon"></i></button>
+                                            <button class="tbl-btn"><i data-lucide="trash-2"
+                                                    class="tool-icon"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="cell-main">Anya Perera</div>
+                                        </td>
+                                        <td>
+                                            <div class="cell-main">SL-9876B</div>
+                                            <div class="cell-sub">+94 71 987 6543</div>
+                                        </td>
+                                        <td>Not Assigned</td>
+                                        <td><span class="badge-status status-upcoming">Off Duty</span></td>
+                                        <td>
+                                            <button class="tbl-btn"><i data-lucide="pencil"
+                                                    class="tool-icon"></i></button>
+                                            <button class="tbl-btn"><i data-lucide="trash-2"
+                                                    class="tool-icon"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Report Views and Exports-->
+                <div id="reports-view" class="page-section d-none">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <div class="dash-card">
+                                <div class="cell-sub mb-1">Monthly Ticket Revenue</div>
+                                <div class="big-count fs-3">Rs. 485,200</div>
+                                <div class="growth-text mt-1">▲ +18.4% this month</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="dash-card">
+                                <div class="cell-sub mb-1">Average Seat Occupancy</div>
+                                <div class="big-count fs-3">78%</div>
+                                <div class="cell-sub mt-1">Across 42 scheduled trips</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="dash-card">
+                                <div class="cell-sub mb-1">Cancellation Rate</div>
+                                <div class="big-count fs-3">4.2%</div>
+                                <div class="cell-sub mt-1">12 cancelled bookings</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash-card">
+                        <div class="table-top">
+                            <h2 class="card-heading m-0">Route Performance Report</h2>
+                            <button type="button" class="btn-add-sm">
+                                <i data-lucide="download" class="tool-icon"></i> Export CSV
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Route</th>
+                                        <th>Total Trips</th>
+                                        <th>Tickets Sold</th>
+                                        <th>Revenue</th>
+                                        <th>Occupancy</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="cell-main">Colombo → Panadura</span></td>
+                                        <td>18</td>
+                                        <td>490</td>
+                                        <td>Rs. 171,500</td>
+                                        <td><span class="badge-status status-active">85%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="cell-main">Colombo → Kandy</span></td>
+                                        <td>14</td>
+                                        <td>260</td>
+                                        <td>Rs. 313,700</td>
+                                        <td><span class="badge-status status-route">74%</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Setting View-->
+                <div id="settings-view" class="page-section d-none">
+                    <div class="dash-card">
+                        <h2 class="card-heading mb-3">Vendor & API Configuration</h2>
+                        <form class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Vendor Name</label>
+                                <input type="text" class="form-control" value="BUS LINK Travels" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">API Base URL</label>
+                                <input type="text" class="form-control" placeholder="https://your-api-domain.com/api" />
+                            </div>
+                            <div class="col-12">
+                                <button type="button" class="btn-add-sm">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <script>
-      lucide.createIcons();
+        lucide.createIcons();
 
-      // Sidebar tab switching
-      const navButtons = document.querySelectorAll("#sidebar-nav button[data-target]");
-      const sections = document.querySelectorAll(".page-section");
-      const pageTitle = document.getElementById("page-name-tag");
-      const breadcrumb = document.getElementById("navigate-page");
+        // Sidebar tab switching
+        const navButtons = document.querySelectorAll("#sidebar-nav button[data-target]");
+        const sections = document.querySelectorAll(".page-section");
+        const pageTitle = document.getElementById("page-name-tag");
+        const breadcrumb = document.getElementById("navigate-page");
 
-      navButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          navButtons.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
+        navButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                navButtons.forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
 
-          const targetId = btn.getAttribute("data-target");
-          sections.forEach((sec) => {
-            sec.classList.toggle("d-none", sec.id !== targetId);
-          });
+                const targetId = btn.getAttribute("data-target");
+                sections.forEach((sec) => {
+                    sec.classList.toggle("d-none", sec.id !== targetId);
+                });
 
-          pageTitle.textContent = btn.getAttribute("data-title");
-          breadcrumb.textContent = btn.getAttribute("data-crumb");
+                pageTitle.textContent = btn.getAttribute("data-title");
+                breadcrumb.textContent = btn.getAttribute("data-crumb");
+            });
         });
-      });
     </script>
-  </body>
+</body>
+
 </html>
