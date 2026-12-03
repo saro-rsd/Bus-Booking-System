@@ -1,6 +1,6 @@
 :root {
-  --navy: #0f172a;
-  --navy-2: #1e293b;
+  --navy: #6b707b;
+  --navy-2: #d8dde4;
   --primary: #0d9488;
   --primary-dark: #0f766e;
   --bg: #f1f5f9;
@@ -32,7 +32,7 @@ body {
   width: 100%;
 }
 
-/* ---------- Sidebar ---------- */
+/* Sidebar */
 .sidebar {
   width: 100%;
   max-width: 16.5rem;
@@ -60,7 +60,7 @@ body {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: var(--primary);
+  background: rgb(170, 161, 161);
   color: #fff;
 }
 .brand-logo svg {
@@ -69,14 +69,15 @@ body {
 }
 .brand h1 {
   font-size: 1.4rem;
-  font-weight: 800;
+  font-weight: 900;
   color: #fff;
   letter-spacing: 0.5px;
   margin: 0;
 }
 .brand h1 span {
-  color: #2dd4bf;
+  color: #e2f4f2;
   margin-left: 0.3rem;
+  font-weight: 900;
 }
 
 .nav-label {
@@ -117,9 +118,9 @@ body {
   color: #fff;
 }
 .btn-text.theme-primary.active {
-  background: var(--primary);
+  background: #a8acac;
   color: #fff;
-  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
+  box-shadow: 0 4px 12px rgba(44, 44, 44, 0.35);
 }
 
 .nav-icon {
@@ -151,13 +152,13 @@ body {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #2dd4bf;
+  background: #e5f0f0d2;
   color: var(--navy);
   font-weight: 700;
   font-size: 0.8rem;
 }
 
-/* ---------- Header ---------- */
+/* Header */
 .header {
   flex: 1;
   min-width: 0;
@@ -186,7 +187,7 @@ body {
   opacity: 0.6;
 }
 .navigate-page {
-  color: var(--primary-dark);
+  color: rgb(81, 80, 80);
   font-weight: 600;
 }
 
@@ -217,7 +218,7 @@ body {
 .top-icon {
   width: 18px;
   height: 18px;
-  color: var(--navy-2);
+  color: rgb(95, 93, 93);
 }
 .icon-btn .dot {
   position: absolute;
@@ -264,7 +265,7 @@ body {
   padding: 0 2rem;
 }
 
-/* ---------- Cards ---------- */
+/* Cards */
 .dash-card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -352,7 +353,7 @@ body {
   border-radius: 999px;
 }
 
-/* ---------- Buttons ---------- */
+/* Buttons */
 .quick-actions {
   display: flex;
   flex-direction: column;
