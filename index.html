@@ -76,51 +76,48 @@
                 </p>
             </div>
         </section>
-
-        <!--Action cards and Details-->
-        <section class="content">
-            <div class="action-cards">
-                <div class="stats">
-                    <div class="quick-stats">
-                        <p class="quick-stats-content">
-                            <i data-lucide="chart-no-axes-column-increasing"></i> Quick
-                            Stats <span class="stats-count" id="stats-count">269</span>
-                        </p>
-                        <p class="action">
-                            <i data-lucide="activity"></i> Actions Bookings<span class="action-count" id="action-count">
-                                1245</span>
-                        </p>
-                    </div>
-                    <div class="overview">
-                        <h4>Total Bookings Overview</h4>
-                        <span class="booking-count" id="booking-count">1245 <span>Bookings</span></span>
-                    </div>
-                </div>
-                <div class="quick-action">
-                    <h4 class="action-title">Quick Actions</h4>
-                    <button class="add-new-schedule">
-                        <i data-lucide="circle-plus"></i>Add New Schedule
-                    </button>
-                    <button class="cancel-booking">
-                        <i data-lucide="circle-x"></i>Cancel Booking
-                    </button>
-                </div>
-            </div>
-            <div class="bus-fleet-registration">
-                <div class="bus-fleet-header">
-                    <h4 class="bus-fleet-title">Bus Fleet & Vehicle Registration</h4>
-                    <input type="search" placeholder="Search" class="search-bar" id="search-bar" />
-                    <i data-lucide="search"></i>
-                    <button class="more">
-                        <i data-lucide="" class="more-icon"></i>
-                    </button>
-                </div>
-                <div class="bus-details">
-                    <input type="checkbox" disabled />
-                </div>
-            </div>
-        </section>
     </main>
+    <!--Action cards and Details-->
+    <main class="content">
+        <div class="action-cards">
+            <div class="stats">
+                <div class="quick-stats">
+                    <p class="quick-stats-content">
+                        <i data-lucide="chart-no-axes-column-increasing"></i> Quick Stats
+                        <span class="stats-count" id="stats-count">269</span>
+                    </p>
+                    <p class="action">
+                        <i data-lucide="activity"></i> Actions Bookings<span class="action-count" id="action-count">
+                            1245</span>
+                    </p>
+                </div>
+                <div class="overview">
+                    <h4>Total Bookings Overview</h4>
+                    <span class="booking-count" id="booking-count">1245 <span>Bookings</span></span>
+                </div>
+            </div>
+            <div class="quick-action">
+                <h4 class="action-title">Quick Actions</h4>
+                <button class="add-new-schedule">
+                    <i data-lucide="circle-plus"></i>Add New Schedule
+                </button>
+                <button class="cancel-booking">
+                    <i data-lucide="circle-x"></i>Cancel Booking
+                </button>
+            </div>
+        </div>
+        <div class="bus-fleet-registration">
+            <div class="bus-fleet-header">
+                <h4 class="bus-fleet-title">Bus Fleet & Vehicle Registration</h4>
+                <input type="search" placeholder="Search" class="search-bar" id="search-bar" />
+                <i data-lucide="search"></i>
+                <button class="more">
+                    <i data-lucide="" class="more-icon"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
     <script>
         lucide.createIcons();
     </script>
