@@ -263,6 +263,165 @@
             </div>
           </div>
 
+          <!-- ==================== 2. BUS FLEET VIEW ==================== -->
+          <div id="fleet-view" class="page-section d-none">
+            <div class="row g-3 mb-4">
+              <div class="col-sm-4">
+                <div class="dash-card mini-card">
+                  <span class="fw-semibold">Total Buses</span>
+                  <span class="quick-stats-count">24</span>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="dash-card mini-card">
+                  <span class="fw-semibold">Active / On Route</span>
+                  <span class="stat-pill m-0">21</span>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="dash-card mini-card">
+                  <span class="fw-semibold">In Maintenance</span>
+                  <span class="action-count">3</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-card">
+              <div class="table-top">
+                <h2 class="card-heading m-0">All Registered Buses</h2>
+                <div class="table-tools">
+                  <div class="search-box">
+                    <i data-lucide="search" class="tool-icon"></i>
+                    <input type="text" placeholder="Search bus ID or reg..." />
+                  </div>
+                  <button type="button" class="btn-add-sm">
+                    <i data-lucide="plus" class="tool-icon"></i> Add New Bus
+                  </button>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Bus ID</th>
+                      <th>Bus Name & Type</th>
+                      <th>Vehicle Reg. No</th>
+                      <th>Seat Capacity</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>B-101</td>
+                      <td>
+                        <div class="cell-main">City Flyer</div>
+                        <div class="cell-sub">Double-Decker</div>
+                      </td>
+                      <td>NC-1234</td>
+                      <td>60</td>
+                      <td><span class="badge-status status-active">Active</span></td>
+                      <td>
+                        <button class="tbl-btn" title="Edit"><i data-lucide="pencil" class="tool-icon"></i></button>
+                        <button class="tbl-btn" title="Delete"><i data-lucide="trash-2" class="tool-icon"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>B-205</td>
+                      <td>
+                        <div class="cell-main">Coastline Express</div>
+                        <div class="cell-sub">AC Luxury Coach</div>
+                      </td>
+                      <td>ND-7890</td>
+                      <td>45</td>
+                      <td><span class="badge-status status-route">On Route</span></td>
+                      <td>
+                        <button class="tbl-btn" title="Edit"><i data-lucide="pencil" class="tool-icon"></i></button>
+                        <button class="tbl-btn" title="Delete"><i data-lucide="trash-2" class="tool-icon"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>B-310</td>
+                      <td>
+                        <div class="cell-main">Suburban Shuttle</div>
+                        <div class="cell-sub">Semi-Luxury</div>
+                      </td>
+                      <td>NB-3456</td>
+                      <td>32</td>
+                      <td><span class="badge-status status-maintenance">In Maintenance</span></td>
+                      <td>
+                        <button class="tbl-btn" title="Edit"><i data-lucide="pencil" class="tool-icon"></i></button>
+                        <button class="tbl-btn" title="Delete"><i data-lucide="trash-2" class="tool-icon"></i></button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== 3. ROUTE SCHEDULES VIEW ==================== -->
+          <div id="schedules-view" class="page-section d-none">
+            <div class="dash-card">
+              <div class="table-top">
+                <h2 class="card-heading m-0">All Route Schedules</h2>
+                <div class="table-tools">
+                  <div class="search-box">
+                    <i data-lucide="search" class="tool-icon"></i>
+                    <input type="text" placeholder="Search route..." />
+                  </div>
+                  <button type="button" class="btn-add-sm">
+                    <i data-lucide="plus" class="tool-icon"></i> Create Schedule
+                  </button>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Schedule ID</th>
+                      <th>Origin → Destination</th>
+                      <th>Departure</th>
+                      <th>Arrival</th>
+                      <th>Travel Date</th>
+                      <th>Ticket Price</th>
+                      <th>Assigned Bus</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>SCH-01</td>
+                      <td><span class="cell-main">Colombo → Panadura</span></td>
+                      <td>08:00 AM</td>
+                      <td>09:15 AM</td>
+                      <td>Dec 15, 2026</td>
+                      <td>Rs. 350</td>
+                      <td>NC-1234</td>
+                      <td>
+                        <button class="tbl-btn"><i data-lucide="pencil" class="tool-icon"></i></button>
+                        <button class="tbl-btn"><i data-lucide="trash-2" class="tool-icon"></i></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>SCH-02</td>
+                      <td><span class="cell-main">Colombo → Kandy</span></td>
+                      <td>09:30 AM</td>
+                      <td>01:00 PM</td>
+                      <td>Dec 15, 2026</td>
+                      <td>Rs. 1,200</td>
+                      <td>ND-7890</td>
+                      <td>
+                        <button class="tbl-btn"><i data-lucide="pencil" class="tool-icon"></i></button>
+                        <button class="tbl-btn"><i data-lucide="trash-2" class="tool-icon"></i></button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
           
         </div>
       </section>
