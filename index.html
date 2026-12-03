@@ -25,32 +25,32 @@
           <hr class="line" />
         </div>
 
-        <nav class="slide-bar-buttons">
-          <button type="button" class="btn-text theme-primary active">
+        <nav class="slide-bar-buttons" id="sidebar-nav">
+          <button type="button" class="btn-text theme-primary active" data-target="dashboard-view" data-title="Dashboard Overview" data-crumb="Dashboard">
             <i data-lucide="layout-grid" class="nav-icon"></i>
             <span>Dashboard</span>
           </button>
-          <button type="button" class="btn-text theme-primary">
+          <button type="button" class="btn-text theme-primary" data-target="fleet-view" data-title="Bus Fleet Management" data-crumb="Bus Fleet">
             <i data-lucide="bus-front" class="nav-icon"></i>
             <span>Bus Fleet</span>
           </button>
-          <button type="button" class="btn-text theme-primary">
+          <button type="button" class="btn-text theme-primary" data-target="schedules-view" data-title="Route Schedules" data-crumb="Route Schedules">
             <i data-lucide="clipboard-clock" class="nav-icon"></i>
             <span>Route Schedules</span>
           </button>
-          <button type="button" class="btn-text theme-primary">
+          <button type="button" class="btn-text theme-primary" data-target="bookings-view" data-title="Bookings Management" data-crumb="Bookings">
             <i data-lucide="book-check" class="nav-icon"></i>
             <span>Bookings</span>
           </button>
-          <button type="button" class="btn-text theme-primary">
+          <button type="button" class="btn-text theme-primary" data-target="drivers-view" data-title="Drivers Management" data-crumb="Drivers">
             <i data-lucide="users" class="nav-icon"></i>
             <span>Drivers</span>
           </button>
-          <button type="button" class="btn-text theme-primary">
+          <button type="button" class="btn-text theme-primary" data-target="reports-view" data-title="Reports & Analytics" data-crumb="Reports">
             <i data-lucide="square-chart-gantt" class="nav-icon"></i>
             <span>Reports</span>
           </button>
-          <button type="button" class="btn-text theme-primary">
+          <button type="button" class="btn-text theme-primary" data-target="settings-view" data-title="System Settings" data-crumb="Settings">
             <i data-lucide="settings" class="nav-icon"></i>
             <span>Settings</span>
           </button>
@@ -87,188 +87,210 @@
         </div>
 
         <div class="content">
-          <!-- Top Cards Grid -->
-          <div class="row g-3 mb-4">
-            <div class="col-lg-8">
-              <div class="row g-3 mb-3">
-                <div class="col-sm-6">
-                  <div class="dash-card mini-card" id="stat-card">
-                    <div class="mini-title">
-                      <i data-lucide="bar-chart-2" class="content-icons text-teal"></i>
-                      <span>Quick Stats</span>
+          <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+          <div id="dashboard-view" class="page-section">
+            <div class="row g-3 mb-4">
+              <div class="col-lg-8">
+                <div class="row g-3 mb-3">
+                  <div class="col-sm-6">
+                    <div class="dash-card mini-card" id="stat-card">
+                      <div class="mini-title">
+                        <i data-lucide="bar-chart-2" class="content-icons text-teal"></i>
+                        <span>Quick Stats</span>
+                      </div>
+                      <span class="quick-stats-count" id="quick-stats-count">269</span>
                     </div>
-                    <span class="quick-stats-count" id="quick-stats-count">269</span>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="dash-card mini-card" id="action-card">
+                      <div class="mini-title">
+                        <i data-lucide="activity" class="content-icons text-orange"></i>
+                        <span>Actions</span>
+                      </div>
+                      <span class="action-count" id="action-count">1,245 Bookings</span>
+                    </div>
                   </div>
                 </div>
-                <div class="col-sm-6">
-                  <div class="dash-card mini-card" id="action-card">
-                    <div class="mini-title">
-                      <i data-lucide="activity" class="content-icons text-orange"></i>
-                      <span>Actions</span>
-                    </div>
-                    <span class="action-count" id="action-count">1,245 Bookings</span>
+
+                <div class="dash-card overview-card" id="overview-card">
+                  <div class="overview-left">
+                    <h2 class="card-heading">Total Bookings Overview</h2>
+                    <svg class="trend-svg" viewBox="0 0 220 60" fill="none">
+                      <path
+                        d="M5 45 C 35 45, 45 22, 72 30 C 95 38, 105 14, 130 20 C 152 25, 165 40, 185 25 C 198 15, 208 18, 215 12"
+                        stroke="#14b87f"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                      />
+                      <circle cx="88" cy="30" r="4" fill="#fff" stroke="#fb3c3c" stroke-width="2.5" />
+                      <circle cx="146" cy="22" r="4" fill="#fff" stroke="#fb3c3c" stroke-width="2.5" />
+                    </svg>
+                  </div>
+
+                  <div class="overview-mid">
+                    <div class="big-count" id="total-bookings-num">1,245</div>
+                    <div class="muted-sub">Bookings</div>
+                  </div>
+
+                  <div class="overview-right">
+                    <span class="stat-pill" id="sub-bookings-pill">1,405 Bookings</span>
+                    <div class="growth-text">▲ +57%</div>
+                    <div class="muted-sub">23% Change</div>
                   </div>
                 </div>
               </div>
 
-              <div class="dash-card overview-card" id="overview-card">
-                <div class="overview-left">
-                  <h2 class="card-heading">Total Bookings Overview</h2>
-                  <svg class="trend-svg" viewBox="0 0 220 60" fill="none">
-                    <path
-                      d="M5 45 C 35 45, 45 22, 72 30 C 95 38, 105 14, 130 20 C 152 25, 165 40, 185 25 C 198 15, 208 18, 215 12"
-                      stroke="#14b8a6"
-                      stroke-width="3"
-                      stroke-linecap="round"
-                    />
-                    <circle cx="88" cy="30" r="4" fill="#fff" stroke="#f97316" stroke-width="2.5" />
-                    <circle cx="146" cy="22" r="4" fill="#fff" stroke="#f97316" stroke-width="2.5" />
-                  </svg>
-                </div>
-
-                <div class="overview-mid">
-                  <div class="big-count" id="total-bookings-num">1,245</div>
-                  <div class="muted-sub">Bookings</div>
-                </div>
-
-                <div class="overview-right">
-                  <span class="stat-pill" id="sub-bookings-pill">1,405 Bookings</span>
-                  <div class="growth-text">▲ +57%</div>
-                  <div class="muted-sub">23% Change</div>
+              <div class="col-lg-4">
+                <div class="dash-card quick-actions" id="quick-action-card">
+                  <h2 class="card-heading mb-3">Quick Actions</h2>
+                  <div class="action-buttons">
+                    <button type="button" class="btn-add" id="btn-add-schedule">
+                      <i data-lucide="plus-circle" class="action-btn"></i>
+                      <span>Add New Schedule</span>
+                    </button>
+                    <button type="button" class="btn-cancel" id="btn-cancel-booking">
+                      <i data-lucide="x-circle" class="action-btn"></i>
+                      <span>Cancel Booking</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="col-lg-4">
-              <div class="dash-card quick-actions" id="quick-action-card">
-                <h2 class="card-heading mb-3">Quick Actions</h2>
-                <div class="action-buttons">
-                  <button type="button" class="btn-add" id="btn-add-schedule">
-                    <i data-lucide="plus-circle" class="action-btn"></i>
-                    <span>Add New Schedule</span>
-                  </button>
-                  <button type="button" class="btn-cancel" id="btn-cancel-booking">
-                    <i data-lucide="x-circle" class="action-btn"></i>
-                    <span>Cancel Booking</span>
+            <!-- Summary Tables on Dashboard -->
+            <div class="dash-card mb-4">
+              <div class="table-top">
+                <h2 class="card-heading m-0">Bus Fleet & Vehicle Registration</h2>
+                <div class="table-tools">
+                  <div class="search-box">
+                    <i data-lucide="search" class="tool-icon"></i>
+                    <input type="text" id="fleet-search" placeholder="Search" />
+                  </div>
+                  <button type="button" class="filter-btn" aria-label="Filter Fleet">
+                    <i data-lucide="list-filter" class="tool-icon"></i>
                   </button>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <!-- Bus Fleet & Vehicle Registration Table -->
-          <div class="dash-card mb-4">
-            <div class="table-top">
-              <h2 class="card-heading m-0">Bus Fleet & Vehicle Registration</h2>
-              <div class="table-tools">
-                <div class="search-box">
-                  <i data-lucide="search" class="tool-icon"></i>
-                  <input type="text" id="fleet-search" placeholder="Search" />
-                </div>
-                <button type="button" class="filter-btn" id="fleet-filter-btn" aria-label="Filter Fleet">
-                  <i data-lucide="list-filter" class="tool-icon"></i>
-                </button>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th><input type="checkbox" disabled /> Bus ID</th>
+                      <th>Bus Name/Type</th>
+                      <th>Registration No.</th>
+                      <th>Status</th>
+                      <th>Capacity</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><input type="checkbox" class="row-check" /> Bus 3001</td>
+                      <td>
+                        <div class="cell-main">Double Decker</div>
+                        <div class="cell-sub">Double Decker</div>
+                      </td>
+                      <td>XX-1234-AB</td>
+                      <td><span class="badge-status status-active">Active</span></td>
+                      <td>30</td>
+                    </tr>
+                    <tr>
+                      <td><input type="checkbox" class="row-check" /> Bus 3102</td>
+                      <td>
+                        <div class="cell-main">Scania Coach</div>
+                        <div class="cell-sub">Scania Coach</div>
+                      </td>
+                      <td>YY-3678-CD</td>
+                      <td><span class="badge-status status-maintenance">In Maintenance</span></td>
+                      <td>30</td>
+                    </tr>
+                    <tr>
+                      <td><input type="checkbox" class="row-check" /> Bus 3203</td>
+                      <td>
+                        <div class="cell-main">Scania Coach</div>
+                        <div class="cell-sub">Scania Coach</div>
+                      </td>
+                      <td>YY-5678-CD</td>
+                      <td><span class="badge-status status-route">On Route</span></td>
+                      <td>30</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </div>
 
-            <div class="table-responsive">
-              <table class="data-table" id="fleet-table">
-                <thead>
-                  <tr>
-                    <th><input type="checkbox" id="select-all-fleet" disabled/> Bus ID</th>
-                    <th>Bus Name/Type</th>
-                    <th>Registration No.</th>
-                    <th>Status</th>
-                    <th>Capacity</th>
-                  </tr>
-                </thead>
-                <tbody id="fleet-tbody">
-                  <tr>
-                    <td><input type="checkbox" class="row-check" /> Bus 3001</td>
-                    <td>
-                      <div class="cell-main">Double Decker</div>
-                      <div class="cell-sub">Double Decker</div>
-                    </td>
-                    <td>XX-1234-AB</td>
-                    <td><span class="badge-status status-active">Active</span></td>
-                    <td>30</td>
-                  </tr>
-                  <tr>
-                    <td><input type="checkbox" class="row-check" /> Bus 3102</td>
-                    <td>
-                      <div class="cell-main">Scania Coach</div>
-                      <div class="cell-sub">Scania Coach</div>
-                    </td>
-                    <td>YY-3678-CD</td>
-                    <td><span class="badge-status status-maintenance">In Maintenance</span></td>
-                    <td>30</td>
-                  </tr>
-                  <tr>
-                    <td><input type="checkbox" class="row-check" /> Bus 3203</td>
-                    <td>
-                      <div class="cell-main">Scania Coach</div>
-                      <div class="cell-sub">Scania Coach</div>
-                    </td>
-                    <td>YY-5678-CD</td>
-                    <td><span class="badge-status status-route">On Route</span></td>
-                    <td>30</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Route Schedules Table -->
-          <div class="dash-card">
-            <div class="table-top">
-              <h2 class="card-heading m-0">Route Schedules</h2>
-              <div class="table-tools">
-                <div class="search-box">
-                  <i data-lucide="search" class="tool-icon"></i>
-                  <input type="text" id="schedule-search" placeholder="Search" />
+            <div class="dash-card">
+              <div class="table-top">
+                <h2 class="card-heading m-0">Route Schedules</h2>
+                <div class="table-tools">
+                  <div class="search-box">
+                    <i data-lucide="search" class="tool-icon"></i>
+                    <input type="text" id="schedule-search" placeholder="Search" />
+                  </div>
+                  <button type="button" class="filter-btn" aria-label="Filter Schedules">
+                    <i data-lucide="list-filter" class="tool-icon"></i>
+                  </button>
                 </div>
-                <button type="button" class="filter-btn" id="schedule-filter-btn" aria-label="Filter Schedules">
-                  <i data-lucide="list-filter" class="tool-icon"></i>
-                </button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Route</th>
+                      <th>Schedule Time</th>
+                      <th>Assigned Bus</th>
+                      <th>Driver Name</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Colombo to Panadura</td>
+                      <td>08:30 AM - Daily</td>
+                      <td>XX-1234-AB</td>
+                      <td>John Silva</td>
+                      <td><span class="badge-status status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td>Colombo to Kandy</td>
+                      <td>10:00 AM - Daily</td>
+                      <td>YY-5678-CD</td>
+                      <td>Kumar Ratnayake</td>
+                      <td><span class="badge-status status-upcoming">Upcoming</span></td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </div>
-
-            <div class="table-responsive">
-              <table class="data-table" id="schedule-table">
-                <thead>
-                  <tr>
-                    <th>Route</th>
-                    <th>Schedule Time</th>
-                    <th>Assigned Bus</th>
-                    <th>Driver Name</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="schedule-tbody">
-                  <tr>
-                    <td>City Center to Airport</td>
-                    <td>08:30 AM - Daily</td>
-                    <td>XX-1234-AB</td>
-                    <td>John Name</td>
-                    <td><span class="badge-status status-active">Active</span></td>
-                  </tr>
-                  <tr>
-                    <td>Boston to NYC</td>
-                    <td>08:30 AM - Daily</td>
-                    <td>YY-5678-CD</td>
-                    <td>John Name</td>
-                    <td><span class="badge-status status-upcoming">Upcoming</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
           </div>
+
+          
         </div>
       </section>
     </main>
 
     <script>
       lucide.createIcons();
+
+      // Sidebar tab switching
+      const navButtons = document.querySelectorAll("#sidebar-nav button[data-target]");
+      const sections = document.querySelectorAll(".page-section");
+      const pageTitle = document.getElementById("page-name-tag");
+      const breadcrumb = document.getElementById("navigate-page");
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          navButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const targetId = btn.getAttribute("data-target");
+          sections.forEach((sec) => {
+            sec.classList.toggle("d-none", sec.id !== targetId);
+          });
+
+          pageTitle.textContent = btn.getAttribute("data-title");
+          breadcrumb.textContent = btn.getAttribute("data-crumb");
+        });
+      });
     </script>
   </body>
 </html>

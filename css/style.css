@@ -165,7 +165,7 @@ body {
 }
 
 .dash-card {
-  background-color: #ffffff;
+  background-color: #fff7f7;
   border: 1px solid #e5e7eb;
   border-radius: 14px;
   padding: 1.15rem 1.3rem;
@@ -264,7 +264,7 @@ body {
   font-weight: 700;
 }
 
-/* Quick Actions */
+/* Quick Actions & Action Buttons */
 .quick-actions {
   height: 100%;
   display: flex;
@@ -305,12 +305,60 @@ body {
 
 .btn-add:hover {
   background-color: #03fba4;
-  color: hsl(0, 0%, 0%);
+  color: #000000;
 }
 
 .btn-cancel:hover {
   background-color: #fa0707;
   color: #000000;
+}
+
+.btn-add-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: #14b87f;
+  color: #042f2e;
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-add-sm:hover {
+  background-color: #03fba4;
+  color: #000000;
+}
+
+.btn-cancel-sm {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-cancel-sm:hover {
+  background-color: #fb3c3c;
+  color: #ffffff;
+}
+
+.tbl-btn {
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 0.25rem 0.45rem;
+  cursor: pointer;
+  margin-right: 0.25rem;
+}
+
+.tbl-btn:hover {
+  background-color: #e5e7eb;
 }
 
 .action-btn {
@@ -350,7 +398,7 @@ body {
   outline: none;
   background: transparent;
   font-size: 0.88rem;
-  width: 150px;
+  width: 165px;
 }
 
 .filter-btn {
