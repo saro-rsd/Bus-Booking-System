@@ -132,6 +132,10 @@ body {
   cursor: pointer;
 }
 
+.icon-btn:hover {
+  transform: translateX(2px) translateY(-2px);
+}
+
 .top-icon {
   width: 18px;
   height: 18px;
@@ -287,13 +291,24 @@ body {
 }
 
 .btn-add {
-  background-color: #14b8a6;
+  background-color: #14b87f;
   color: #042f2e;
+  font-weight: 500;
 }
 
 .btn-cancel {
-  background-color: #fb923c;
+  background-color: #fb3c3c;
   color: #2c1202;
+}
+
+.btn-add:hover {
+  background-color: #03fba4;
+  color: hsl(0, 0%, 0%);
+}
+
+.btn-cancel:hover {
+  background-color: #fa0707;
+  color: #000000;
 }
 
 .action-btn {
