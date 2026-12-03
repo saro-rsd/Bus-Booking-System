@@ -3,6 +3,15 @@
     margin: 0;
     box-sizing: border-box;
 }
+
 body{
     background-color: #f5f5f5;
+}
+
+.sidebar{
+    width:100%;
+    max-width:50rem;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
 }
