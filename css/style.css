@@ -10,10 +10,10 @@ body{
 
 .sidebar{
     width:100%;
-    max-width:30vh;
+    max-width:28vh;
     height:100vh;
     background-color: #fff;
-    padding:01em;
+    padding:1.5em 1em ;
 }
 
 .title-bar{
@@ -21,5 +21,29 @@ body{
     display:flex;
     flex-direction:row;
     gap:1em;
+}
+
+.title-bar h1{
+    font-weight:1000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.title-name{
+    color:brown;
+    font-weight:1000;
+}
+
+.slide-bar-buttons{
+    margin-top:3em;
+    display: flex;
+    flex-direction: column;
+}
+
+.slide-bar-buttons button{
+    padding:1em 0.5em;
+    margin-bottom:1em;
+    text-align:left;
+    cursor:pointer;
+    border-radius: 5em;
 }
 
