@@ -10,8 +10,16 @@ body{
 
 .sidebar{
     width:100%;
-    max-width:50rem;
+    max-width:30vh;
+    height:100vh;
     background-color: #fff;
-    display: flex;
-    flex-direction: column;
+    padding:01em;
 }
+
+.title-bar{
+    color:black;
+    display:flex;
+    flex-direction:row;
+    gap:1em;
+}
+
