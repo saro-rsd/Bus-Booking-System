@@ -157,3 +157,17 @@ body {
     margin-left: 0.52%;
 }
 
+.btn-add ,
+.btn-close{
+    width: 60%;
+    height: 6vh;
+    border-radius: 8px;
+    background-color: blue;
+    border:none;
+    text-align: left;
+    padding: .8em;
+}
+
+.action-btn{
+    margin-right: 0.6em;
+}
