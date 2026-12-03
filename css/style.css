@@ -349,12 +349,20 @@ body {
 }
 
 .tbl-btn {
-  background-color: #f3f4f6;
+  background-color: #f6f4f3;
   border: 1px solid #e5e7eb;
   border-radius: 6px;
   padding: 0.25rem 0.45rem;
   cursor: pointer;
   margin-right: 0.25rem;
+}
+
+#tbl-btn{
+    background-color: rgb(237, 152, 152);
+}
+
+#tbl-btn:hover{
+    background-color: rgb(255, 0, 0);
 }
 
 .tbl-btn:hover {
@@ -413,6 +421,10 @@ body {
   width: 16px;
   height: 16px;
   color: #374151;
+}
+
+#tool-icon{
+    color: white;
 }
 
 .data-table {
