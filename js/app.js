@@ -31,9 +31,13 @@ const state = {
   ],
 };
 
-const vendor_id = 1626;
+
+
+const vendor_id = 1627;
 const date = document.getElementById("current-date");
 date.value = new Date().toLocaleDateString("en-GB");
+
+
 
 // Sidebar tab switching
 const navButtons = document.querySelectorAll(
@@ -85,8 +89,6 @@ async function loadSchedule() {
   const data = await apiGet(
     `/api/BusBooking/GetBusSchedules?vendorId=${vendor_id}`,
   );
-  console.log(data);
-  
   state.schedules = Array.isArray(data) ? data : data.data || [];
   renderSchedules();
 }
@@ -116,8 +118,6 @@ function renderSchedules() {
     lucide.createIcons();
 }
 
-
-
 //Format date and time
 function formatDate(iso){
     return new Date (iso).toLocaleDateString("en-US", {
@@ -134,5 +134,40 @@ function formatTime(iso){
     });
 }
 
-loadSchedule();
 
+//Bus Booking Seats
+async function loadBooking (){
+    const data = await apiGet(`/api/BusBooking/GetAllBusBookings?vendorId=${vendor_id}`);
+    state.bookings = Array.isArray(data) ? data : data.data || [];
+    console.log(data);
+    renderBooking();
+} 
+
+function renderBooking(){
+    const tbody = document.getElementById("booking-tbody");
+    tbody.innerHTML = state.bookings.map( s => `
+        <tr>
+            <td>${s.bookingId}</td>
+            <td>${s.customerName}</td>
+            <td>${s.fromLocation} -> ${s.toLocation}</td>
+            <td>Sarosha (Seat 4, 5)</td>
+            <td>
+                <span class="badge-status status-active">Confirmed</span>
+            </td>
+            <td>
+                <button type="button" class="btn-cancel-sm">
+                    Cancel Booking
+                </button>
+            </td>
+        </tr>
+    `).join(""); 
+}
+async function testBookings() {
+  const b = await apiGet(`/api/BusBooking/GetAllBusBookings?vendorId=${vendor_id}`);
+  console.log(b);
+}
+
+testBookings();
+
+loadSchedule();
+loadBooking();
