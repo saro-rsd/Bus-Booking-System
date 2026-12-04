@@ -669,3 +669,8 @@ body {
     width: 120px;
   }
 }
+
+#current-date {
+  border: none;
+  margin-left: 2em;
+}

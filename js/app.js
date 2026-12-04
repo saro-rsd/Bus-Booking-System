@@ -32,6 +32,8 @@ const state = {
 };
 
 const vendor_id = 1;
+const date = document.getElementById("current-date");
+date.value = new Date().toLocaleDateString("en-GB");
 
 // Sidebar tab switching
 const navButtons = document.querySelectorAll(
@@ -84,6 +86,13 @@ async function loadSchedule() {
 function renderSchedules() {
     const tbody = document.getElementById("schedules-tbody");
     tbody.innerHTML = state.schedules.map ( s => `
-            
-    `);
+        <tr>
+            <td>SCH - ${s.scheduleId}</td>
+            <td>${s.fromLocation} -> ${s.toLocation}</td>
+            <td>${s.price}</td>
+        </tr>    
+    `).join("");
+    lucide.createIcons();
 }
+
+
