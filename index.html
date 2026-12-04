@@ -88,7 +88,7 @@
                     </p>
                 </div>
                 <span class="date-chip"><i data-lucide="calendar" class="tool-icon"></i> Current date:
-                    <input type="text" id="current-date"></span>
+                    <input type="text" id="current-date" /></span>
             </div>
 
             <div class="content">
@@ -195,7 +195,7 @@
                                         <th>Status</th>
                                     </tr>
                                 </thead>
-                                <tbody ></tbody>
+                                <tbody></tbody>
                             </table>
                         </div>
                     </div>
@@ -336,14 +336,13 @@
                             <h2 class="card-heading">Passenger Bookings</h2>
                             <div class="table-tools">
                                 <div class="search-box">
-                                    <i data-lucide="search" class="tool-icon"></i><input type="text"
-                                        placeholder="Booking ID or passenger..." />
+                                    <i data-lucide="search" class="tool-icon"></i><input type="text" id="booking-search"
+                                        placeholder="Booking ID or customer..." />
                                 </div>
-                                <select class="form-select form-select-sm w-auto">
+                                <select id="booking-status" class="form-select form-select-sm w-auto">
                                     <option value="all">All Status</option>
                                     <option value="confirmed">Confirmed</option>
-                                    <option value="pending">Pending</option>
-                                    <option value="cancelled">Cancelled</option>
+                                    <option value="completed">Completed</option>
                                 </select>
                             </div>
                         </div>
@@ -392,44 +391,7 @@
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    <tr>
-                                        <td class="cell-main">John D. Silva</td>
-                                        <td>
-                                            <div class="cell-main">SL-2103A</div>
-                                            <div class="cell-sub">+94 77 123 4567</div>
-                                        </td>
-                                        <td>NC-1234 (Panadura - Colombo)</td>
-                                        <td>
-                                            <span class="badge-status status-active">On Shift</span>
-                                        </td>
-                                        <td>
-                                            <button class="tbl-btn">
-                                                <i data-lucide="pencil" class="tool-icon"></i></button><button
-                                                class="tbl-btn danger">
-                                                <i data-lucide="trash-2" class="tool-icon"></i>
-                                            </button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="cell-main">Anya Perera</td>
-                                        <td>
-                                            <div class="cell-main">SL-9876B</div>
-                                            <div class="cell-sub">+94 71 987 6543</div>
-                                        </td>
-                                        <td>Not Assigned</td>
-                                        <td>
-                                            <span class="badge-status status-upcoming">Off Duty</span>
-                                        </td>
-                                        <td>
-                                            <button class="tbl-btn">
-                                                <i data-lucide="pencil" class="tool-icon"></i></button><button
-                                                class="tbl-btn danger">
-                                                <i data-lucide="trash-2" class="tool-icon"></i>
-                                            </button>
-                                        </td>
-                                    </tr>
-                                </tbody>
+                                <tbody id="drivers-tbody"></tbody>
                             </table>
                         </div>
                     </div>
@@ -504,6 +466,7 @@
                     </div>
                 </div>
 
+                <!-- Settings -->
                 <!-- Settings -->
                 <div id="settings-view" class="page-section d-none">
                     <div class="dash-card">

@@ -32,13 +32,9 @@ const state = {
 };
 
 const vendor_id = 1627;
+
 const date = document.getElementById("current-date");
 date.value = new Date().toLocaleDateString("en-GB");
-
-const randomStatus = () => {
-    const status = ["Confirmed", "Pending", "Canceled"];
-    return status[Math.floor(Math.random() * 3)];
-};
 
 // Sidebar tab switching
 const navButtons = document.querySelectorAll(
@@ -63,14 +59,15 @@ navButtons.forEach((btn) => {
     });
 });
 
-//Get API and set path -> GET method
+// API helpers
+// GET
 async function apiGet(path) {
     const response = await fetch(API_BASE_URL + path);
-    if (!response.ok) throw new Error("HTTP" + response.status);
+    if (!response.ok) throw new Error("HTTP " + response.status);
     return response.json();
 }
 
-//Set API ,set path and body -> POST , PUT , DELETE
+// POST, PUT, DELETE
 async function apiSend(method, path, body) {
     const response = await fetch(API_BASE_URL + path, {
         method,
@@ -78,48 +75,13 @@ async function apiSend(method, path, body) {
         body: body ? JSON.stringify(body) : undefined,
     });
 
-    if (!response.ok) throw new Error("HTTP" + response.status);
-    return response.json();
+    if (!response.ok) throw new Error("HTTP " + response.status);
+
+    const text = await response.text();
+    return text ? JSON.parse(text) : null;
 }
 
-//Load Schedule
-async function loadSchedule() {
-    const data = await apiGet(
-        `/api/BusBooking/GetBusSchedules?vendorId=${vendor_id}`,
-    );
-    state.schedules = Array.isArray(data) ? data : data.data || [];
-    renderSchedules();
-}
-
-//Render Schedule
-function renderSchedules() {
-    const tbody = document.getElementById("schedule-tbody");
-    tbody.innerHTML = state.schedules
-        .map(
-            (s) => `
-        <tr>
-            <td>SCH - ${s.scheduleId}</td>
-            <td>${s.fromLocationName} -> ${s.toLocationName}</td>
-            <td>${formatTime(s.departureTime)}</td>
-            <td>${formatTime(s.arrivalTime)}</td>
-            <td>${formatDate(s.scheduleDate)}</td>
-            <td>Rs. ${s.price.toLocaleString()}.00</td>
-            <td>${s.busVehicleNo}</td>
-            <td>
-                <button class="tbl-btn">
-                <i data-lucide="pencil" class="tool-icon"></i></button><button
-                class="tbl-btn danger">
-                <i data-lucide="trash-2" class="tool-icon"></i>
-                </button>
-            </td>
-        </tr>    
-    `,
-        )
-        .join("");
-    lucide.createIcons();
-}
-
-//Format date and time
+// Date / time formatters
 function formatDate(iso) {
     return new Date(iso).toLocaleDateString("en-US", {
         month: "short",
@@ -135,52 +97,44 @@ function formatTime(iso) {
     });
 }
 
-//Bus Booking Seats
-async function loadBooking() {
+// Schedules
+async function loadSchedule() {
     const data = await apiGet(
-        `/api/BusBooking/GetAllBusBookings?vendorId=${vendor_id}`,
+        `/api/BusBooking/GetBusSchedules?vendorId=${vendor_id}`,
     );
-    state.bookings = Array.isArray(data) ? data : data.data || [];
-    renderBooking();
+    state.schedules = Array.isArray(data) ? data : data.data || [];
+    renderSchedules();
     renderFleet();
 }
 
-const statusLine = () => {
-    const res = randomStatus();
-    const cls = {
-        Confirmed: "status-active",
-        Pending: "status-upcoming",
-        Canceled: "status-maintenance",
-    };
-    return `<span class="badge-status ${cls[res]}">${res}</span>`;
-};
-
-function renderBooking() {
-    const tbody = document.getElementById("booking-tbody");
-    tbody.innerHTML = state.bookings
+function renderSchedules() {
+    const tbody = document.getElementById("schedule-tbody");
+    tbody.innerHTML = state.schedules
         .map(
             (s) => `
-        <tr>
-            <td>${s.bookingId}</td>
-            <td>${s.customerName}</td>
-            <td>${s.fromLocation} -> ${s.toLocation}</td>
-            <td>${s.seatNos}</td>
-            <td>
-                ${statusLine()}
-            </td>
-            <td>
-                <button type="button" class="btn-cancel-sm">
-                    Cancel Booking
-                </button>
-            </td>
-        </tr>
-    `,
+    <tr>
+      <td>SCH-${s.scheduleId}</td>
+      <td class="cell-main">${s.fromLocationName} → ${s.toLocationName}</td>
+      <td>${formatTime(s.departureTime)}</td>
+      <td>${formatTime(s.arrivalTime)}</td>
+      <td>${formatDate(s.scheduleDate)}</td>
+      <td>Rs. ${s.price.toLocaleString()}</td>
+      <td>${s.busVehicleNo}</td>
+      <td>
+        <button class="tbl-btn" data-id="${s.scheduleId}">
+          <i data-lucide="pencil" class="tool-icon"></i>
+        </button>
+        <button class="tbl-btn danger" data-id="${s.scheduleId}">
+          <i data-lucide="trash-2" class="tool-icon"></i>
+        </button>
+      </td>
+    </tr>`,
         )
         .join("");
+    lucide.createIcons();
 }
 
-//Bus Fleet
-
+// Bus Fleet
 function getBuses() {
     const map = new Map();
     state.schedules.forEach((s) => {
@@ -220,5 +174,74 @@ function renderFleet() {
     lucide.createIcons();
 }
 
+// Bookings
+function getBookingStatus(b) {
+    return new Date(b.travelDate) < new Date() ? "Completed" : "Confirmed";
+}
+
+async function loadBookings() {
+    const data = await apiGet(
+        `/api/BusBooking/GetAllBusBookings?vendorId=${vendor_id}`,
+    );
+    state.bookings = Array.isArray(data) ? data : data.data || [];
+    renderBookings();
+}
+
+function renderBookings() {
+    const text = document.getElementById("booking-search").value.toLowerCase();
+    const status = document.getElementById("booking-status").value;
+
+    const list = state.bookings.filter((b) => {
+        const matchText = `${b.bookingId} ${b.customerName}`
+            .toLowerCase()
+            .includes(text);
+        const matchStatus =
+            status === "all" || getBookingStatus(b).toLowerCase() === status;
+        return matchText && matchStatus;
+    });
+
+    document.getElementById("booking-tbody").innerHTML = list
+        .map((b) => {
+            const st = getBookingStatus(b);
+            const cls = st === "Confirmed" ? "status-active" : "status-upcoming";
+            return `
+      <tr>
+        <td>#BK-${b.bookingId}</td>
+        <td>${b.customerName}</td>
+        <td>${b.fromLocation} → ${b.toLocation} (${formatDate(b.travelDate)})</td>
+        <td>Seat ${b.seatNos.join(", ")}</td>
+        <td><span class="badge-status ${cls}">${st}</span></td>
+        <td>
+          <button type="button" class="btn-cancel-sm" data-id="${b.bookingId}">
+            Cancel Booking
+          </button>
+        </td>
+      </tr>`;
+        })
+        .join("");
+}
+
+// Search / filter
+document
+    .getElementById("booking-search")
+    .addEventListener("input", renderBookings);
+document
+    .getElementById("booking-status")
+    .addEventListener("change", renderBookings);
+
+// Cancel button
+document
+    .getElementById("booking-tbody")
+    .addEventListener("click", async (e) => {
+        const btn = e.target.closest(".btn-cancel-sm");
+        if (!btn) return;
+
+        const id = btn.dataset.id;
+        if (!confirm(`Cancel booking #${id}?`)) return;
+
+        await apiSend("DELETE", `/api/BusBooking/DeleteBusBooking?id=${id}`);
+        await loadBookings();
+    });
+
 loadSchedule();
-loadBooking();
+loadBookings();
