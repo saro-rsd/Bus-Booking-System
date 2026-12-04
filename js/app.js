@@ -38,6 +38,12 @@ const date = document.getElementById("current-date");
 date.value = new Date().toLocaleDateString("en-GB");
 
 
+const randomStatus = ()=>{
+    const status = ["Confirmed" , "Pending" , "Canceled"];
+    return status[Math.floor(Math.random() *3 )];
+}; 
+
+
 
 // Sidebar tab switching
 const navButtons = document.querySelectorAll(
@@ -143,6 +149,16 @@ async function loadBooking (){
     renderBooking();
 } 
 
+const statusLine = () => {
+    const res = randomStatus();
+    const cls = {
+        "Confirmed": "status-active",
+        "Pending":   "status-upcoming",
+        "Canceled":  "status-maintenance"
+    };
+    return `<span class="badge-status ${cls[res]}">${res}</span>`;
+};   
+
 function renderBooking(){
     const tbody = document.getElementById("booking-tbody");
     tbody.innerHTML = state.bookings.map( s => `
@@ -150,9 +166,9 @@ function renderBooking(){
             <td>${s.bookingId}</td>
             <td>${s.customerName}</td>
             <td>${s.fromLocation} -> ${s.toLocation}</td>
-            <td>Sarosha (Seat 4, 5)</td>
+            <td>${s.seatNos}</td>
             <td>
-                <span class="badge-status status-active">Confirmed</span>
+                ${statusLine()}
             </td>
             <td>
                 <button type="button" class="btn-cancel-sm">
@@ -162,12 +178,6 @@ function renderBooking(){
         </tr>
     `).join(""); 
 }
-async function testBookings() {
-  const b = await apiGet(`/api/BusBooking/GetAllBusBookings?vendorId=${vendor_id}`);
-  console.log(b);
-}
-
-testBookings();
 
 loadSchedule();
 loadBooking();
