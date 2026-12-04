@@ -1,3 +1,38 @@
+const API_BASE_URL = "https://api.freeprojectapi.com";
+
+const state = {
+  schedules: [],
+  bookings: [],
+  drivers: [
+    {
+      id: "DRV-1",
+      name: "John D. Silva",
+      license: "SL-2103A",
+      phone: "+94771234567",
+      bus: "NC-1234",
+      status: "On Shift",
+    },
+    {
+      id: "DRV-2",
+      name: "Anya Perera",
+      license: "SL-9876B",
+      phone: "+719876543",
+      bus: "Not Assigned",
+      status: "Off Duty",
+    },
+    {
+      id: "DRV-3",
+      name: "Kils Dias",
+      license: "SL-2342C",
+      phone: "+94723498141",
+      bus: "NC-9876",
+      status: "On Shift",
+    },
+  ],
+};
+
+const vendor_id = 1;
+
 // Sidebar tab switching
 const navButtons = document.querySelectorAll(
   "#sidebar-nav button[data-target]",
@@ -21,3 +56,34 @@ navButtons.forEach((btn) => {
   });
 });
 
+async function apiGet(path) {
+  const response = await fetch(API_BASE_URL + path);
+  if (!response.ok) throw new Error("HTTP" + response.status);
+  return response.json();
+}
+
+async function apiSend(method, path, body) {
+  const response = await fetch(API_BASE_URL + path, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+
+  if (!response.ok) throw new Error("HTTP" + response.status);
+  return response.json();
+}
+
+async function loadSchedule() {
+  const data = await fetch(
+    `${API_BASE_URL}/BusBooking/GetBusSchedules?vendorId=${vendor_id}`,
+  );
+  state.schedules = Array.isArray(data) ? data : data.data;
+  renderSchedules();
+}
+
+function renderSchedules() {
+    const tbody = document.getElementById("schedules-tbody");
+    tbody.innerHTML = state.schedules.map ( s => `
+            
+    `);
+}
