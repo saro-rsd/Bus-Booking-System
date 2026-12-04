@@ -84,7 +84,7 @@ body {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #64748b;
+  color: #ffffff;
   margin: 1.5rem 0.75rem 0.6rem;
 }
 
@@ -475,7 +475,7 @@ body {
   color: #fff;
 }
 
-/* ---------- Tables ---------- */
+/* Tables */
 .table-top {
   display: flex;
   align-items: center;
@@ -573,7 +573,7 @@ body {
   color: var(--muted);
 }
 
-/* ---------- Status badges ---------- */
+/* Status badges */
 .badge-status {
   display: inline-flex;
   align-items: center;
@@ -608,7 +608,7 @@ body {
   color: #475569;
 }
 
-/* ---------- Forms ---------- */
+/*  Forms */
 .form-label {
   font-weight: 600;
   font-size: 0.88rem;
@@ -625,7 +625,7 @@ body {
   box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
 }
 
-/* ---------- Responsive ---------- */
+/*  Responsive  */
 @media (max-width: 992px) {
   .sidebar {
     max-width: 14rem;
