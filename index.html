@@ -100,7 +100,7 @@
                                 <span class="stat-icon teal"><i data-lucide="bus-front"></i></span>
                                 <div>
                                     <div class="muted-sub">Total Buses</div>
-                                    <div class="big-count">269</div>
+                                    <div class="big-count" id="dash-buses">0</div>
                                 </div>
                             </div>
                         </div>
@@ -109,7 +109,7 @@
                                 <span class="stat-icon blue"><i data-lucide="book-check"></i></span>
                                 <div>
                                     <div class="muted-sub">Total Bookings</div>
-                                    <div class="big-count">1,245</div>
+                                    <div class="big-count" id="dash-bookings">0</div>
                                 </div>
                             </div>
                         </div>
@@ -118,7 +118,7 @@
                                 <span class="stat-icon orange"><i data-lucide="activity"></i></span>
                                 <div>
                                     <div class="muted-sub">Monthly Bookings</div>
-                                    <div class="big-count">1,405</div>
+                                    <div class="big-count" id="dash-monthly">0</div>
                                 </div>
                             </div>
                         </div>
@@ -127,7 +127,7 @@
                                 <span class="stat-icon green"><i data-lucide="trending-up"></i></span>
                                 <div>
                                     <div class="muted-sub">Growth</div>
-                                    <div class="big-count">+57%</div>
+                                    <div class="big-count" id="dash-growth">—</div>
                                 </div>
                             </div>
                         </div>
@@ -149,9 +149,8 @@
                                     </svg>
                                 </div>
                                 <div class="overview-right">
-                                    <div class="big-count">1,245</div>
-                                    <span class="stat-pill">▲ +57%</span>
-                                    <div class="muted-sub mt-1">23% change</div>
+                                    <div class="big-count" id="dash-overview">0</div>
+                                    <span class="stat-pill" id="dash-overview-growth">—</span>
                                 </div>
                             </div>
                         </div>
@@ -195,7 +194,7 @@
                                         <th>Status</th>
                                     </tr>
                                 </thead>
-                                <tbody></tbody>
+                                <tbody id="dash-fleet-tbody"></tbody>
                             </table>
                         </div>
                     </div>
@@ -224,7 +223,7 @@
                                         <th>Status</th>
                                     </tr>
                                 </thead>
-                                <tbody></tbody>
+                                <tbody id="dash-schedules-tbody"></tbody>
                             </table>
                         </div>
                     </div>
@@ -238,7 +237,7 @@
                                 <span class="stat-icon teal"><i data-lucide="bus-front"></i></span>
                                 <div>
                                     <div class="muted-sub">Total Buses</div>
-                                    <div class="big-count">24</div>
+                                    <div class="big-count" id="fleet-total">0</div>
                                 </div>
                             </div>
                         </div>
@@ -247,7 +246,7 @@
                                 <span class="stat-icon green"><i data-lucide="circle-check"></i></span>
                                 <div>
                                     <div class="muted-sub">Active / On Route</div>
-                                    <div class="big-count">21</div>
+                                    <div class="big-count" id="fleet-active">0</div>
                                 </div>
                             </div>
                         </div>
@@ -256,7 +255,7 @@
                                 <span class="stat-icon orange"><i data-lucide="wrench"></i></span>
                                 <div>
                                     <div class="muted-sub">In Maintenance</div>
-                                    <div class="big-count">3</div>
+                                    <div class="big-count" id="fleet-maint">0</div>
                                 </div>
                             </div>
                         </div>
@@ -466,7 +465,6 @@
                     </div>
                 </div>
 
-                <!-- Settings -->
                 <!-- Settings -->
                 <div id="settings-view" class="page-section d-none">
                     <div class="dash-card">
