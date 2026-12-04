@@ -31,7 +31,7 @@ const state = {
   ],
 };
 
-const vendor_id = 1;
+const vendor_id = 1626;
 const date = document.getElementById("current-date");
 date.value = new Date().toLocaleDateString("en-GB");
 
@@ -58,12 +58,16 @@ navButtons.forEach((btn) => {
   });
 });
 
+
+//Get API and set path -> GET method
 async function apiGet(path) {
   const response = await fetch(API_BASE_URL + path);
   if (!response.ok) throw new Error("HTTP" + response.status);
   return response.json();
 }
 
+
+//Set API ,set path and body -> POST , PUT , DELETE
 async function apiSend(method, path, body) {
   const response = await fetch(API_BASE_URL + path, {
     method,
@@ -75,24 +79,60 @@ async function apiSend(method, path, body) {
   return response.json();
 }
 
+
+//Load Schedule
 async function loadSchedule() {
-  const data = await fetch(
-    `${API_BASE_URL}/BusBooking/GetBusSchedules?vendorId=${vendor_id}`,
+  const data = await apiGet(
+    `/api/BusBooking/GetBusSchedules?vendorId=${vendor_id}`,
   );
-  state.schedules = Array.isArray(data) ? data : data.data;
+  console.log(data);
+  
+  state.schedules = Array.isArray(data) ? data : data.data || [];
   renderSchedules();
 }
 
+
+//Render Schedule
 function renderSchedules() {
-    const tbody = document.getElementById("schedules-tbody");
+    const tbody = document.getElementById("schedule-tbody");
     tbody.innerHTML = state.schedules.map ( s => `
         <tr>
             <td>SCH - ${s.scheduleId}</td>
-            <td>${s.fromLocation} -> ${s.toLocation}</td>
-            <td>${s.price}</td>
+            <td>${s.fromLocationName} -> ${s.toLocationName}</td>
+            <td>${formatTime(s.departureTime)}</td>
+            <td>${formatTime(s.arrivalTime)}</td>
+            <td>${formatDate(s.scheduleDate)}</td>
+            <td>Rs. ${s.price.toLocaleString()}.00</td>
+            <td>${s.busVehicleNo}</td>
+            <td>
+                <button class="tbl-btn">
+                <i data-lucide="pencil" class="tool-icon"></i></button><button
+                class="tbl-btn danger">
+                <i data-lucide="trash-2" class="tool-icon"></i>
+                </button>
+            </td>
         </tr>    
     `).join("");
     lucide.createIcons();
 }
 
+
+
+//Format date and time
+function formatDate(iso){
+    return new Date (iso).toLocaleDateString("en-US", {
+        month : "short",
+        day : "numeric",
+        year: "numeric",
+    });
+}
+
+function formatTime(iso){
+    return new Date (iso).toLocaleTimeString("en-US", {
+        hour : "2-digit",
+        minute : "2-digit",
+    });
+}
+
+loadSchedule();
 
